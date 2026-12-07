@@ -1,0 +1,25 @@
+name: Idea or feature request
+description: Suggest something that would help your school, families or students.
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who are you?
+      options: [Parent or carer, Teacher, School leader or office staff, P&C / school council, Developer, Designer, Other]
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation today. What's hard, slow or expensive?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you use today?
+      description: e.g. Compass, Sentral, a Facebook group, paper notes, a fundraising platform.

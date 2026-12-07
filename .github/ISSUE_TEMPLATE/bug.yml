@@ -1,0 +1,26 @@
+name: Something isn't working
+description: Report a bug in Assemble, Quad, Fete or the setup.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which part?
+      options: [Assemble, Quad, Fete, Sign-in / accounts, Admin, Setup / hosting, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone 14, Safari
+  - type: markdown
+    attributes:
+      value: "Please don't include real student or family names, photos or contact details."

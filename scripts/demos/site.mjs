@@ -129,6 +129,7 @@ const ICON = {
   play: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 2.8v10.4c0 .6.6.9 1.1.6l8.2-5.2c.5-.3.5-.9 0-1.2L5.1 2.2C4.6 1.9 4 2.2 4 2.8Z"/></svg>`,
   github: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>`,
   arrow: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>`,
+  pause: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.5 2.5h2v11h-2zM9.5 2.5h2v11h-2z"/></svg>`,
   check: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>`,
 };
 
@@ -150,7 +151,7 @@ function page({ title, description, base, active, body }) {
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${base}media/stills/home.jpg">
+<meta property="og:image" content="${base}media/reel.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'))}">
 <link rel="stylesheet" href="${base}styles.css">
@@ -160,7 +161,7 @@ function page({ title, description, base, active, body }) {
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="${base}">${LOGO}<span>Open Schools</span></a>
-    <nav aria-label="Apps">${nav}<a href="${REPO}" class="gh">${ICON.github}<span>GitHub</span></a></nav>
+    <nav aria-label="Apps">${nav}<a href="${base}#help" class="nav-help">Help build</a><a href="${REPO}" class="gh">${ICON.github}<span>GitHub</span></a></nav>
   </div>
 </header>
 <main id="main">
@@ -170,7 +171,7 @@ ${body}
   <div class="wrap foot-inner">
     <p><strong>Open Schools</strong> is free, open-source software for Australian schools, licensed under AGPL-3.0.</p>
     <p>The demos show a made-up school, Wattle Creek Primary. Every name is fictional and no real money changes hands.</p>
-    <p><a href="${REPO}">Source code</a> · <a href="${CODESPACES}">Try it live</a> · <a href="${REPO}#readme">Set it up for your school</a></p>
+    <p><a href="${REPO}">Source code</a> · <a href="${CODESPACES}">Try it live</a> · <a href="${REPO}#readme">Set it up for your school</a> · <a href="${CONTRIBUTING}">Help build it</a></p>
   </div>
 </footer>
 </body>
@@ -187,6 +188,65 @@ const video = (base, v) => `
   </div>
   <figcaption><strong>${esc(v.title)}</strong><span>${esc(v.text)}</span></figcaption>
 </figure>`;
+
+const ISSUE_IDEA = `${REPO}/issues/new?template=idea.yml`;
+const ISSUE_BUG = `${REPO}/issues/new?template=bug.yml`;
+const CONTRIBUTING = `${REPO}/blob/HEAD/CONTRIBUTING.md`;
+
+const ROADMAP = [
+  "Email and push notifications",
+  "Editable term dates for every state",
+  "Parent–teacher interview booking",
+  "Translations for families",
+  "Multi-server live chat",
+  "Editing payment items",
+];
+
+const helpBuild = (base) => `
+<section id="help" class="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="help-head">
+      <p class="kicker"><span class="dot"></span>Open source · Built together</p>
+      <h2 id="help-title">Help build Open Schools</h2>
+      <p class="lede">Open Schools is made in the open, and every improvement goes to every school for free. You don't need to code to help — the people who know schools best are the ones who use them.</p>
+    </div>
+    <div class="help-grid">
+      <a class="help-card" href="${ISSUE_IDEA}">
+        <span class="help-emoji" aria-hidden="true">🏫</span>
+        <strong>Teachers, staff &amp; parents</strong>
+        <span>Tell us what your school needs, what's confusing, or what you pay for today. Thinking about a pilot? We'd love to hear from you.</span>
+        <em>Suggest an idea ${ICON.arrow}</em>
+      </a>
+      <a class="help-card" href="${CONTRIBUTING}#-code">
+        <span class="help-emoji" aria-hidden="true">🧑‍💻</span>
+        <strong>Developers</strong>
+        <span>Next.js, React, TypeScript and SQLite. One command starts a demo school, and the architecture guide explains the rest.</span>
+        <em>Start contributing ${ICON.arrow}</em>
+      </a>
+      <a class="help-card" href="${CONTRIBUTING}#-design-writing-and-accessibility">
+        <span class="help-emoji" aria-hidden="true">🎨</span>
+        <strong>Designers &amp; writers</strong>
+        <span>Make screens simpler, wording kinder and everything more accessible. Built on GitHub's Primer design system.</span>
+        <em>Improve the experience ${ICON.arrow}</em>
+      </a>
+      <a class="help-card" href="${CONTRIBUTING}#-translations">
+        <span class="help-emoji" aria-hidden="true">🌏</span>
+        <strong>Translators</strong>
+        <span>Many families speak another language at home. Help every parent read notices and permission slips in their own language.</span>
+        <em>Help translate ${ICON.arrow}</em>
+      </a>
+    </div>
+    <div class="roadmap">
+      <h3>Up next on the roadmap</h3>
+      <ul>${ROADMAP.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="${CONTRIBUTING}">${ICON.github}Read the contributing guide</a>
+      <a class="btn" href="${REPO}/issues">See open issues</a>
+      <a class="btn" href="${ISSUE_BUG}">Report a problem</a>
+    </div>
+  </div>
+</section>`;
 
 const tryIt = (base) => `
 <section class="band" aria-labelledby="try">
@@ -234,6 +294,7 @@ function productPage(key) {
       .join("\n    ")}
   </div>
 </section>
+${helpBuild(base)}
 ${tryIt(base)}
 <nav class="wrap more" aria-label="Other apps">
   ${Object.entries(PRODUCTS)
@@ -250,54 +311,111 @@ ${tryIt(base)}
   });
 }
 
+function appSection(key, i) {
+  const p = PRODUCTS[key];
+  const base = "./";
+  const vids = p.videos
+    .map(
+      (v) => `
+      <figure class="app-video${v.phone ? " app-video-phone" : ""}">
+        <div class="frame${v.phone ? " frame-phone" : ""}">
+          <video controls muted playsinline preload="none" poster="${base}media/${v.file}.jpg" aria-label="${esc(v.title)} (demo video)">
+            <source src="${base}media/${v.file}.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>${esc(v.title)}</strong> ${esc(v.text)}</figcaption>
+      </figure>`,
+    )
+    .join("");
+  return `
+<section id="${key}" class="app theme-${key}${i % 2 ? " app-alt" : ""}" aria-labelledby="${key}-title">
+  <div class="wrap">
+    <div class="app-head">
+      <p class="kicker"><span class="dot"></span>${p.emoji} ${p.name} · ${p.tagline}</p>
+      <h2 id="${key}-title">${esc(p.headline)}</h2>
+      <p class="lede">${esc(p.intro)}</p>
+      <p class="replaces">A free replacement for ${esc(p.replaces)}.</p>
+    </div>
+    <div class="app-demos">${vids}
+    </div>
+    <ul class="features features-compact">
+      ${p.features
+        .slice(0, 4)
+        .map(([t, d]) => `<li>${ICON.check}<div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></li>`)
+        .join("\n      ")}
+    </ul>
+    <div class="strip" role="list" aria-label="${p.name} screens">
+      ${p.stills
+        .map(
+          ([f, c, phone]) =>
+            `<figure role="listitem" class="${phone ? "strip-item strip-phone" : "strip-item"}"><a href="${base}media/stills/${f}.jpg"><img src="${base}media/stills/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`,
+        )
+        .join("\n      ")}
+    </div>
+    <p class="app-more"><a href="${key}/">Everything about ${p.name} ${ICON.arrow}</a></p>
+  </div>
+</section>`;
+}
+
 function homePage() {
   const base = "./";
+  const keys = Object.keys(PRODUCTS);
   const body = `
-<section class="hero">
+<section class="hero hero-home">
   <div class="wrap">
     <p class="kicker">Open source · Made for Australian schools</p>
     <h1>School software that's free, so the money goes to students.</h1>
-    <p class="lede">Open Schools is one website with three apps that share a single login — for school news and payments, community chat and fundraising. Any school can run it, change it and keep it forever.</p>
+    <p class="lede">Open Schools is three apps with one login — <a href="#assemble">Assemble</a> for school news and payments, <a href="#quad">Quad</a> for community chat and <a href="#fete">Fete</a> for fundraising. Any school can run it, change it and keep it forever.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#apps">${ICON.play}Watch the demos</a>
-      <a class="btn" href="${CODESPACES}">Try it live</a>
+      <a class="btn btn-primary" href="${CODESPACES}">${ICON.play}Try the live demo</a>
       <a class="btn" href="${REPO}">${ICON.github}View on GitHub</a>
     </div>
   </div>
-  <div class="wrap hero-shot">
-    <img src="media/stills/home.jpg" alt="The Open Schools home screen for a parent, showing Assemble, Quad and Fete" width="1280" height="800">
+  <div class="wrap reel">
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>wattlecreek.openschools.au</span></div>
+      <video class="reel-video" autoplay muted loop playsinline preload="auto" poster="media/reel.jpg" aria-label="Highlights: paying for an excursion, marking the roll, live chat and donating to the Colour Run">
+        <source src="media/reel.mp4" type="video/mp4">
+      </video>
+      <button class="reel-toggle" type="button" aria-label="Pause the highlight video">${ICON.pause}</button>
+    </div>
   </div>
 </section>
-<section class="wrap" id="apps" aria-labelledby="apps-title">
-  <h2 id="apps-title">Three apps, one login</h2>
-  <div class="cards">
-    ${Object.entries(PRODUCTS)
-      .map(
-        ([k, p]) => `
-    <a class="card theme-${k}" href="${k}/">
-      <img src="media/${p.videos[0].file}.jpg" alt="" loading="lazy">
-      <div class="card-body">
-        <p class="kicker"><span class="dot"></span>${p.tagline}</p>
-        <h3>${p.emoji} ${p.name}</h3>
-        <p>${esc(p.headline)}</p>
-        <p class="replaces">Replaces ${esc(p.replaces)}.</p>
-        <span class="link">Watch the demo ${ICON.arrow}</span>
-      </div>
-    </a>`,
-      )
-      .join("")}
+<nav class="app-tabs" aria-label="Jump to an app">
+  <div class="wrap app-tabs-inner">
+    ${keys.map((k) => `<a href="#${k}" class="tab-${k}"><span class="dot"></span>${PRODUCTS[k].emoji} ${PRODUCTS[k].name}<small>${PRODUCTS[k].tagline}</small></a>`).join("")}
   </div>
-</section>
+</nav>
+${keys.map((k, i) => appSection(k, i)).join("")}
 <section class="wrap why" aria-labelledby="why">
   <h2 id="why">Why open source?</h2>
   <div class="why-grid">
     <div><strong>Keep the money</strong><span>Schools pay thousands a year in subscriptions and fundraising platform fees. That can go to excursions, books and shade sails instead.</span></div>
+    <div><strong>One login, one place</strong><span>Families stop juggling a portal, a chat app and a fundraising site. Staff manage it all from one dashboard.</span></div>
     <div><strong>Own your data</strong><span>Each school runs its own copy. Family information stays with the school, not a vendor.</span></div>
     <div><strong>Built to be kind</strong><span>Plain language, big tap targets, works on any phone, light and dark mode, built with GitHub's accessible Primer design system.</span></div>
-    <div><strong>Improve it together</strong><span>Anyone can suggest a feature or fix a bug, and every school gets the improvement.</span></div>
   </div>
 </section>
-${tryIt(base)}`;
+${helpBuild(base)}
+${tryIt(base)}
+<script>
+  // Highlight reel: honour reduced-motion and offer a pause button.
+  (() => {
+    const v = document.querySelector(".reel-video");
+    const b = document.querySelector(".reel-toggle");
+    if (!v || !b) return;
+    const icons = { pause: ${JSON.stringify(ICON.pause)}, play: ${JSON.stringify(ICON.play)} };
+    const sync = () => {
+      b.innerHTML = v.paused ? icons.play : icons.pause;
+      b.setAttribute("aria-label", v.paused ? "Play the highlight video" : "Pause the highlight video");
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+    b.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    sync();
+  })();
+</script>`;
   return page({
     title: "Open Schools — free, open-source software for Australian schools",
     description:

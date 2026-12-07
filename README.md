@@ -127,6 +127,12 @@ Ideas and known gaps, roughly in priority order — contributions welcome:
 - Multi-server real-time chat (Quad currently runs on a single server process)
 - Translations for families who speak languages other than English
 
+## Help build it
+
+Open Schools is built in the open — teachers, parents, designers and developers
+are all welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways to help, or
+[suggest an idea](https://github.com/chrischrisjnr/openschool/issues/new?template=idea.yml).
+
 ## Licence
 
 [GNU AGPL v3](./LICENSE). You're free to use, change and share Open Schools. If
