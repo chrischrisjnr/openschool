@@ -21,13 +21,16 @@ export function ProductMark({ product, size = 28 }: { product: ProductKey; size?
   );
 }
 
-/** The Open Schools suite logo: three overlapping dots, one per product. */
+/**
+ * The Open Schools suite logo: a square (Assemble), a circle (Quad) and a
+ * triangle (Fete) — simple shapes, like building blocks in a classroom.
+ */
 export function SuiteMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className={styles.suiteMark}>
-      <circle cx="11" cy="12" r="8" fill="var(--os-assemble)" opacity="0.9" />
-      <circle cx="21" cy="12" r="8" fill="var(--os-quad)" opacity="0.85" />
-      <circle cx="16" cy="21" r="8" fill="var(--os-fete)" opacity="0.85" />
+      <rect x="2.5" y="2.5" width="12" height="12" rx="2.5" fill="var(--os-assemble)" />
+      <circle cx="23.5" cy="8.5" r="6.25" fill="var(--os-quad)" />
+      <path d="M16 17.6 23.4 29.5H8.6Z" fill="var(--os-fete)" stroke="var(--os-fete)" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   );
 }

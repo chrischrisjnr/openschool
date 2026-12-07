@@ -25,7 +25,12 @@ published by `.github/workflows/pages.yml` whenever it changes on the default br
    Scenes change the demo data (they pay, post and donate), so restart `npm run demo`
    before recording the same scene twice.
 
-3. Rebuild the pages:
+3. Rebuild the highlight reel and the pages:
+
+   ```bash
+   node scripts/demos/reel.cjs
+   ```
+
 
    ```bash
    node scripts/demos/site.mjs

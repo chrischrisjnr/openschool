@@ -23,7 +23,7 @@ const PRODUCTS = {
     replaces: "Compass, Xuno, Sentral and Operoo",
     headline: "Everything the school needs to tell families, in one calm place.",
     intro:
-      "Notices with read receipts, the school calendar, permission slips with payments, and attendance with absence notes — for families on their phones and staff at their desks.",
+      "Notices, calendar, permission slips, payments and attendance — for families on their phones and staff at their desks.",
     videos: [
       {
         file: "assemble-family",
@@ -59,7 +59,7 @@ const PRODUCTS = {
     replaces: "Facebook groups, WhatsApp chats and Slack",
     headline: "Friendly chat spaces for the whole school community.",
     intro:
-      "A space for every class, year level, the P&C and interest groups, plus private messages with teachers. Teachers are clearly labelled, messages arrive live, and staff can moderate.",
+      "A space for every class, year level and group, plus private messages with teachers — live, clearly labelled and moderated.",
     videos: [
       {
         file: "quad-live",
@@ -94,7 +94,7 @@ const PRODUCTS = {
     replaces: "commercial fun-run fundraising platforms",
     headline: "Colour runs, fun runs and readathons — with every dollar going to the school.",
     intro:
-      "Every student gets their own page and QR code to share. Family and friends donate online in under a minute, and students, classes, year levels and houses climb live leaderboards and earn points and prizes.",
+      "Every student gets a page and QR code. Families donate in under a minute, and classes and houses climb live leaderboards.",
     videos: [
       {
         file: "fete-donate",
@@ -133,7 +133,7 @@ const ICON = {
   check: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>`,
 };
 
-const LOGO = `<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#0969da"/><circle cx="21" cy="12" r="8" fill="#8250df" opacity=".9"/><circle cx="16" cy="21" r="8" fill="#e16f24" opacity=".9"/></svg>`;
+const LOGO = `<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2.5" y="2.5" width="12" height="12" rx="2.5" fill="#0969da"/><circle cx="23.5" cy="8.5" r="6.25" fill="#8250df"/><path d="M16 17.6 23.4 29.5H8.6Z" fill="#bc4c00" stroke="#bc4c00" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
 function page({ title, description, base, active, body }) {
   const nav = Object.entries(PRODUCTS)
@@ -228,6 +228,7 @@ const tryIt = (base) => `
 function productPage(key) {
   const p = PRODUCTS[key];
   const base = "../";
+  const others = Object.entries(PRODUCTS).filter(([k]) => k !== key);
   const body = `
 <section class="hero hero-product">
   <div class="wrap">
@@ -237,34 +238,53 @@ function productPage(key) {
     <p class="replaces">A free replacement for ${esc(p.replaces)}.</p>
   </div>
 </section>
-<section class="wrap demos" aria-label="Demo videos">
-  ${p.videos.map((v) => video(base, v)).join("")}
+<section class="wrap pdemos" aria-label="Demo videos">
+  ${p.videos
+    .map(
+      (v) => `
+  <figure class="pdemo${v.phone ? " pdemo-phone" : ""}">
+    <div class="frame${v.phone ? " frame-phone" : ""}">
+      <video controls muted playsinline preload="none" poster="${base}media/${v.file}.jpg" aria-label="${esc(v.title)} (demo video)">
+        <source src="${base}media/${v.file}.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption><strong>${esc(v.title)}</strong> ${esc(v.text)}</figcaption>
+  </figure>`,
+    )
+    .join("")}
 </section>
 <section class="wrap" aria-labelledby="features">
   <h2 id="features">What it does</h2>
-  <ul class="features">
-    ${p.features.map(([t, d]) => `<li>${ICON.check}<div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></li>`).join("\n    ")}
+  <ul class="checks">
+    ${p.features.map(([t]) => `<li>${ICON.check}${esc(t)}</li>`).join("\n    ")}
   </ul>
-</section>
-<section class="wrap" aria-labelledby="screens">
-  <h2 id="screens">Screens</h2>
-  <div class="gallery">
+  <div class="strip" role="list" aria-label="${p.name} screens">
     ${p.stills
       .map(
         ([f, c, phone]) =>
-          `<figure class="${phone ? "shot shot-phone" : "shot"}"><a href="${base}media/stills/${f}.jpg"><img src="${base}media/stills/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`,
+          `<figure role="listitem" class="${phone ? "strip-item strip-phone" : "strip-item"}"><a href="${base}media/stills/${f}.jpg"><img src="${base}media/stills/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`,
       )
       .join("\n    ")}
   </div>
 </section>
-${helpBuild(base)}
-${tryIt(base)}
-<nav class="wrap more" aria-label="Other apps">
-  ${Object.entries(PRODUCTS)
-    .filter(([k]) => k !== key)
-    .map(([k, o]) => `<a class="more-card theme-${k}" href="${base}${k}/"><span class="dot"></span><span><strong>${o.emoji} ${o.name}</strong><span>${o.tagline}</span></span>${ICON.arrow}</a>`)
-    .join("")}
-</nav>`;
+<section class="band" aria-label="Next steps">
+  <div class="wrap next">
+    <div>
+      <h2>Try it live</h2>
+      <p>A working copy of the demo school in your browser, free with a GitHub account.</p>
+      <a class="btn btn-primary" href="${CODESPACES}">${ICON.play}Open the live demo</a>
+    </div>
+    <div>
+      <h2>Help build it</h2>
+      <p>Teachers, parents, designers and developers all welcome.</p>
+      <a class="btn" href="${CONTRIBUTING}">${ICON.github}How to contribute</a>
+    </div>
+    <div>
+      <h2>The other apps</h2>
+      <p>${others.map(([k, o]) => `<a class="theme-${k}" href="${base}${k}/">${o.emoji} ${o.name} ${ICON.arrow}</a>`).join("<br>")}</p>
+    </div>
+  </div>
+</section>`;
   return page({
     title: `${p.name} — ${p.tagline} · Open Schools`,
     description: `${p.headline} ${p.intro}`,
