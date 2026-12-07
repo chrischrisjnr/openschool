@@ -190,60 +190,23 @@ const video = (base, v) => `
 </figure>`;
 
 const ISSUE_IDEA = `${REPO}/issues/new?template=idea.yml`;
-const ISSUE_BUG = `${REPO}/issues/new?template=bug.yml`;
 const CONTRIBUTING = `${REPO}/blob/HEAD/CONTRIBUTING.md`;
 
-const ROADMAP = [
-  "Email and push notifications",
-  "Editable term dates for every state",
-  "Parent–teacher interview booking",
-  "Translations for families",
-  "Multi-server live chat",
-  "Editing payment items",
-];
 
 const helpBuild = (base) => `
 <section id="help" class="help" aria-labelledby="help-title">
   <div class="wrap">
-    <div class="help-head">
-      <p class="kicker"><span class="dot"></span>Open source · Built together</p>
-      <h2 id="help-title">Help build Open Schools</h2>
-      <p class="lede">Open Schools is made in the open, and every improvement goes to every school for free. You don't need to code to help — the people who know schools best are the ones who use them.</p>
-    </div>
+    <h2 id="help-title">Help build it</h2>
+    <p class="lede">Open Schools is made in the open, and every improvement goes to every school. You don't need to code to help.</p>
     <div class="help-grid">
-      <a class="help-card" href="${ISSUE_IDEA}">
-        <span class="help-emoji" aria-hidden="true">🏫</span>
-        <strong>Teachers, staff &amp; parents</strong>
-        <span>Tell us what your school needs, what's confusing, or what you pay for today. Thinking about a pilot? We'd love to hear from you.</span>
-        <em>Suggest an idea ${ICON.arrow}</em>
-      </a>
-      <a class="help-card" href="${CONTRIBUTING}#-code">
-        <span class="help-emoji" aria-hidden="true">🧑‍💻</span>
-        <strong>Developers</strong>
-        <span>Next.js, React, TypeScript and SQLite. One command starts a demo school, and the architecture guide explains the rest.</span>
-        <em>Start contributing ${ICON.arrow}</em>
-      </a>
-      <a class="help-card" href="${CONTRIBUTING}#-design-writing-and-accessibility">
-        <span class="help-emoji" aria-hidden="true">🎨</span>
-        <strong>Designers &amp; writers</strong>
-        <span>Make screens simpler, wording kinder and everything more accessible. Built on GitHub's Primer design system.</span>
-        <em>Improve the experience ${ICON.arrow}</em>
-      </a>
-      <a class="help-card" href="${CONTRIBUTING}#-translations">
-        <span class="help-emoji" aria-hidden="true">🌏</span>
-        <strong>Translators</strong>
-        <span>Many families speak another language at home. Help every parent read notices and permission slips in their own language.</span>
-        <em>Help translate ${ICON.arrow}</em>
-      </a>
-    </div>
-    <div class="roadmap">
-      <h3>Up next on the roadmap</h3>
-      <ul>${ROADMAP.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      <a class="help-card" href="${ISSUE_IDEA}"><span class="help-emoji" aria-hidden="true">🏫</span><strong>Teachers &amp; parents</strong><span>Tell us what your school needs, or pilot it.</span></a>
+      <a class="help-card" href="${CONTRIBUTING}#-code"><span class="help-emoji" aria-hidden="true">🧑‍💻</span><strong>Developers</strong><span>Next.js and TypeScript. One command starts a demo school.</span></a>
+      <a class="help-card" href="${CONTRIBUTING}#-design-writing-and-accessibility"><span class="help-emoji" aria-hidden="true">🎨</span><strong>Designers &amp; writers</strong><span>Make it simpler, kinder and more accessible.</span></a>
+      <a class="help-card" href="${CONTRIBUTING}#-translations"><span class="help-emoji" aria-hidden="true">🌏</span><strong>Translators</strong><span>Help every family read notices in their language.</span></a>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="${CONTRIBUTING}">${ICON.github}Read the contributing guide</a>
-      <a class="btn" href="${REPO}/issues">See open issues</a>
-      <a class="btn" href="${ISSUE_BUG}">Report a problem</a>
+      <a class="btn btn-primary" href="${CONTRIBUTING}">${ICON.github}How to contribute</a>
+      <a class="btn" href="${REPO}/issues">Open issues</a>
     </div>
   </div>
 </section>`;
@@ -311,64 +274,44 @@ ${tryIt(base)}
   });
 }
 
-function appSection(key, i) {
+function appRow(key, i) {
   const p = PRODUCTS[key];
-  const base = "./";
-  const vids = p.videos
-    .map(
-      (v) => `
-      <figure class="app-video${v.phone ? " app-video-phone" : ""}">
-        <div class="frame${v.phone ? " frame-phone" : ""}">
-          <video controls muted playsinline preload="none" poster="${base}media/${v.file}.jpg" aria-label="${esc(v.title)} (demo video)">
-            <source src="${base}media/${v.file}.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption><strong>${esc(v.title)}</strong> ${esc(v.text)}</figcaption>
-      </figure>`,
-    )
-    .join("");
+  const v = p.videos.find((x) => !x.phone) ?? p.videos[0];
   return `
-<section id="${key}" class="app theme-${key}${i % 2 ? " app-alt" : ""}" aria-labelledby="${key}-title">
-  <div class="wrap">
-    <div class="app-head">
-      <p class="kicker"><span class="dot"></span>${p.emoji} ${p.name} · ${p.tagline}</p>
-      <h2 id="${key}-title">${esc(p.headline)}</h2>
-      <p class="lede">${esc(p.intro)}</p>
-      <p class="replaces">A free replacement for ${esc(p.replaces)}.</p>
+  <article id="${key}" class="app-row theme-${key}${i % 2 ? " app-row-flip" : ""}">
+    <div class="frame">
+      <video controls muted playsinline preload="none" poster="media/${v.file}.jpg" aria-label="${esc(p.name)}: ${esc(v.title)} (demo video)">
+        <source src="media/${v.file}.mp4" type="video/mp4">
+      </video>
     </div>
-    <div class="app-demos">${vids}
+    <div class="app-row-text">
+      <p class="kicker"><span class="dot"></span>${p.tagline}</p>
+      <h3>${p.emoji} ${p.name}</h3>
+      <p>${esc(p.headline)}</p>
+      <ul>${p.features.slice(0, 3).map(([t]) => `<li>${ICON.check}${esc(t)}</li>`).join("")}</ul>
+      <p class="replaces">Replaces ${esc(p.replaces)}.</p>
+      <a class="app-more" href="${key}/">More demos of ${p.name} ${ICON.arrow}</a>
     </div>
-    <ul class="features features-compact">
-      ${p.features
-        .slice(0, 4)
-        .map(([t, d]) => `<li>${ICON.check}<div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></li>`)
-        .join("\n      ")}
-    </ul>
-    <div class="strip" role="list" aria-label="${p.name} screens">
-      ${p.stills
-        .map(
-          ([f, c, phone]) =>
-            `<figure role="listitem" class="${phone ? "strip-item strip-phone" : "strip-item"}"><a href="${base}media/stills/${f}.jpg"><img src="${base}media/stills/${f}.jpg" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`,
-        )
-        .join("\n      ")}
-    </div>
-    <p class="app-more"><a href="${key}/">Everything about ${p.name} ${ICON.arrow}</a></p>
-  </div>
-</section>`;
+  </article>`;
 }
 
 function homePage() {
   const base = "./";
-  const keys = Object.keys(PRODUCTS);
   const body = `
 <section class="hero hero-home">
   <div class="wrap">
-    <p class="kicker">Open source · Made for Australian schools</p>
-    <h1>School software that's free, so the money goes to students.</h1>
-    <p class="lede">Open Schools is three apps with one login — <a href="#assemble">Assemble</a> for school news and payments, <a href="#quad">Quad</a> for community chat and <a href="#fete">Fete</a> for fundraising. Any school can run it, change it and keep it forever.</p>
+    <p class="kicker">Our mission</p>
+    <h1>School money should go to students, not software subscriptions.</h1>
+    <p class="lede">Australian schools pay every year for apps to message families and chat, and fundraising platforms keep a share of what families give. Open Schools is a free, open-source replacement that any school can run, own and improve.</p>
+    <ul class="pillars">
+      <li><strong>💸 Free forever</strong><span>No licence fees. No cut of donations.</span></li>
+      <li><strong>🔒 The school owns it</strong><span>Family data stays with the school.</span></li>
+      <li><strong>🤝 Built together</strong><span>Shaped in the open by teachers, parents and developers.</span></li>
+    </ul>
     <div class="actions">
-      <a class="btn btn-primary" href="${CODESPACES}">${ICON.play}Try the live demo</a>
-      <a class="btn" href="${REPO}">${ICON.github}View on GitHub</a>
+      <a class="btn btn-primary" href="#apps">${ICON.play}See the apps</a>
+      <a class="btn" href="${CODESPACES}">Try the live demo</a>
+      <a class="btn" href="${REPO}">${ICON.github}GitHub</a>
     </div>
   </div>
   <div class="wrap reel">
@@ -381,20 +324,9 @@ function homePage() {
     </div>
   </div>
 </section>
-<nav class="app-tabs" aria-label="Jump to an app">
-  <div class="wrap app-tabs-inner">
-    ${keys.map((k) => `<a href="#${k}" class="tab-${k}"><span class="dot"></span>${PRODUCTS[k].emoji} ${PRODUCTS[k].name}<small>${PRODUCTS[k].tagline}</small></a>`).join("")}
-  </div>
-</nav>
-${keys.map((k, i) => appSection(k, i)).join("")}
-<section class="wrap why" aria-labelledby="why">
-  <h2 id="why">Why open source?</h2>
-  <div class="why-grid">
-    <div><strong>Keep the money</strong><span>Schools pay thousands a year in subscriptions and fundraising platform fees. That can go to excursions, books and shade sails instead.</span></div>
-    <div><strong>One login, one place</strong><span>Families stop juggling a portal, a chat app and a fundraising site. Staff manage it all from one dashboard.</span></div>
-    <div><strong>Own your data</strong><span>Each school runs its own copy. Family information stays with the school, not a vendor.</span></div>
-    <div><strong>Built to be kind</strong><span>Plain language, big tap targets, works on any phone, light and dark mode, built with GitHub's accessible Primer design system.</span></div>
-  </div>
+<section id="apps" class="wrap apps" aria-labelledby="apps-title">
+  <h2 id="apps-title">Three apps, one login</h2>
+  ${Object.keys(PRODUCTS).map((k, i) => appRow(k, i)).join("")}
 </section>
 ${helpBuild(base)}
 ${tryIt(base)}
@@ -419,7 +351,7 @@ ${tryIt(base)}
   return page({
     title: "Open Schools — free, open-source software for Australian schools",
     description:
-      "Assemble for school–family communication and payments, Quad for community chat and Fete for fundraising. Free and open source.",
+      "School money should go to students, not software subscriptions. Free, open-source apps for school news and payments, community chat and fundraising.",
     base,
     active: null,
     body,
