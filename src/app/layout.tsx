@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
+import { browserClockScript } from "@/lib/demo-clock";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,6 +29,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-dark-theme="dark"
       suppressHydrationWarning
     >
+      {process.env.DEMO_DATE ? (
+        <head>
+          {/* Demo clock only: keep the browser's "now" in step with the demo server. */}
+          <script dangerouslySetInnerHTML={{ __html: browserClockScript(Date.now()) }} />
+        </head>
+      ) : null}
       <body>
         <Providers>{children}</Providers>
       </body>

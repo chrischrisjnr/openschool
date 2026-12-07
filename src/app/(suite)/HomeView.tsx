@@ -9,20 +9,15 @@ import { PRODUCTS, type ProductKey } from "@/components/shell/products";
 import type { HomeSummary } from "@/lib/summary";
 import styles from "./home.module.css";
 
-function greeting(now = new Date()) {
-  const h = now.getHours();
-  if (h < 12) return "Good morning";
-  if (h < 17) return "Good afternoon";
-  return "Good evening";
-}
-
 export function HomeView({
+  greeting,
   firstName,
   schoolName,
   role,
   students,
   summaries,
 }: {
+  greeting: string;
   firstName: string;
   schoolName: string;
   role: string;
@@ -33,7 +28,7 @@ export function HomeView({
     <main id="main" className={styles.page}>
       <section className={styles.hero}>
         <h1 className={styles.title} suppressHydrationWarning>
-          {greeting()}, {firstName}
+          {greeting}, {firstName}
         </h1>
         <p className={styles.subtitle}>
           Welcome to {schoolName} on Open Schools.

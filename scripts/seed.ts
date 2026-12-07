@@ -5,12 +5,14 @@
 import fs from "node:fs";
 import { openDatabase, databasePath } from "../src/db/connection";
 import { schools } from "../src/db/schema";
+import { installDemoClock } from "../src/lib/demo-clock";
 import { seedAssemble } from "./seed/assemble";
 import { seedCore } from "./seed/core";
 import { seedFete } from "./seed/fete";
 import { seedQuad } from "./seed/quad";
 
 async function main() {
+  installDemoClock();
   if (process.argv.includes("--reset")) {
     const file = databasePath();
     for (const f of [file, `${file}-wal`, `${file}-shm`]) fs.rmSync(f, { force: true });

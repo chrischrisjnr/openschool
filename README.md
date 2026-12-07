@@ -14,6 +14,21 @@ Open Schools is one website with three apps that share a single login:
 Built with GitHub's [Primer design system](https://primer.style), so it's clean,
 accessible and works in light and dark mode on phones, tablets and computers.
 
+## See it in action
+
+**[Watch the demos →](https://chrischrisjnr.github.io/openschool/)** — short videos of
+[Assemble](https://chrischrisjnr.github.io/openschool/assemble/),
+[Quad](https://chrischrisjnr.github.io/openschool/quad/) and
+[Fete](https://chrischrisjnr.github.io/openschool/fete/) being used at a made-up school.
+
+[![Open the live demo in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/chrischrisjnr/openschool?quickstart=1)
+
+The button above starts a live copy of the demo school in your browser (free with a
+GitHub account). After about two minutes the app opens; pick anyone on the sign-in
+page — a parent, teacher, student or the principal — to look around.
+
+![The Open Schools home screen](site/media/stills/home.jpg)
+
 ---
 
 ## Try it on your computer (about 5 minutes)
@@ -43,6 +58,9 @@ npm run dev
 Then open **http://localhost:3000**. You'll see a demo school, *Wattle Creek
 Primary*, with one-click sign-in as the principal, a teacher, a parent or a student.
 Every demo account uses the password `openschools`.
+
+Tip: `npm run demo` instead starts a fresh demo school frozen on a Monday morning
+in late November, so the calendar, rolls and the Colour Run all line up nicely.
 
 To wipe the demo and start again: `npm run db:reset`.
 
@@ -94,8 +112,9 @@ All settings are listed in [`.env.example`](./.env.example).
   Drizzle ORM. No external services required.
 - Read [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) before contributing — it
   explains the folder layout, permissions model and conventions.
-- Useful commands: `npm run dev`, `npm run lint` (type-check), `npm test`,
-  `npm run build`.
+- Useful commands: `npm run dev`, `npm run demo`, `npm run lint` (type-check),
+  `npm test`, `npm run build`.
+- Demo videos and the showcase site: see [`scripts/demos/README.md`](./scripts/demos/README.md).
 
 ## What's next
 

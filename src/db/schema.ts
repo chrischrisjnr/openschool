@@ -29,7 +29,9 @@ import {
 const createdAt = () =>
   integer("created_at", { mode: "timestamp_ms" })
     .notNull()
-    .default(sql`(unixepoch('subsec') * 1000)`);
+    .default(sql`(unixepoch('subsec') * 1000)`)
+    // Set from JS so the app's clock (incl. the demo clock) is the source of truth.
+    .$defaultFn(() => new Date());
 
 export type Role = "admin" | "staff" | "parent" | "student";
 export type AudienceType = "school" | "staff" | "year" | "class" | "house";

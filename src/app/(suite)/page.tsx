@@ -7,6 +7,14 @@ import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
+/** Time-of-day greeting in the school's timezone (not the server's). */
+function greeting(timeZone: string, now = new Date()) {
+  const h = Number(new Intl.DateTimeFormat("en-AU", { timeZone, hour: "numeric", hourCycle: "h23" }).format(now));
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
+
 export default async function HomePage() {
   const viewer = await getViewer();
   const [assemble, quad, fete] = await Promise.all([
@@ -16,6 +24,7 @@ export default async function HomePage() {
   ]);
   return (
     <HomeView
+      greeting={greeting(viewer.school.timezone)}
       firstName={firstName(viewer.name)}
       schoolName={viewer.school.name}
       role={viewer.role}

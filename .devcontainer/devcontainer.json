@@ -1,0 +1,19 @@
+{
+  "name": "Open Schools demo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "waitFor": "postCreateCommand",
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": {
+    "demo": "npm run demo"
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Open Schools", "onAutoForward": "openPreview" }
+  },
+  "containerEnv": { "NEXT_TELEMETRY_DISABLED": "1" },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": [] }
+  }
+}
