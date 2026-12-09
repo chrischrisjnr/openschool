@@ -10,10 +10,10 @@ const path = require("node:path");
 const MEDIA = path.resolve(__dirname, "../../site/media");
 const SEGMENTS = [
   ["assemble-family", 13], // paying in one checkout
-  ["assemble-staff", 9], // marking the roll
   ["quad-live", 9], // live message arrives
   ["fete-donate", 12, "phone"], // Grandma donates on her phone
-  ["fete-school", 1], // Mia's progress
+  ["lineup-board", 20], // auto-arranging next year's classes
+  ["progress-staff", 3], // who needs a check-in
 ];
 const LEN = 5;
 const FADE = 0.6;

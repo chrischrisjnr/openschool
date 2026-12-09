@@ -300,6 +300,45 @@ const scenes = {
     return r.finish("lineup-board");
   },
 
+  /** Progress: the principal looks for students who need support, then opens one profile. */
+  async "progress-staff"(b) {
+    const r = await record(b, { outDir: OUT, device: DESKTOP, state: await signIn(b, PEOPLE.principal) });
+    const s = r.scene;
+    await s.goto("/progress");
+    await s.caption("Progress: learning growth, attendance and wellbeing for the whole school.", "Progress · learning & wellbeing");
+    await s.wait(3000);
+    await s.caption("Who might need a check-in — and why, in plain words.");
+    await s.scroll(330);
+    await s.wait(3200);
+    await s.caption("NAPLAN proficiency and wellbeing trends at a glance.");
+    await s.scroll(560);
+    await s.wait(2800);
+    await s.caption("PAT growth by class, compared with typical growth.");
+    await s.scroll(520);
+    await s.wait(3000);
+    await s.scroll(-3000, { duration: 700 });
+    const showing = s.page.getByLabel("Showing");
+    await s.point(showing);
+    const year4 = (await showing.locator("option").allTextContents()).find((o) => /Year 4/.test(o));
+    if (year4) {
+      await showing.selectOption({ label: year4 });
+      await s.settle(1200);
+      await s.caption("Zoom in on a year level or class.");
+      await s.wait(2600);
+    }
+    await s.click(s.page.locator('main a[href^="/progress/students/"]', { hasText: "Lily Chen" }).first(), { after: 1400 });
+    await s.caption("Every student's story across the years: PAT, NAPLAN, grades, attendance, wellbeing.");
+    await s.wait(3000);
+    await s.scroll(420);
+    await s.wait(2600);
+    await s.scroll(560);
+    await s.wait(2600);
+    await s.caption("Private mentoring notes with follow-ups keep everyone on the same page.");
+    await s.scroll(700);
+    await s.wait(3200);
+    return r.finish("progress-staff");
+  },
+
   /** Still screenshots for the gallery. */
   async stills(b) {
     const shots = [
@@ -317,6 +356,10 @@ const scenes = {
       ["principal", DESKTOP, "/fete", "fete-staff"],
       ["principal", DESKTOP, "/lineup", "lineup-rounds"],
       ["parent", DESKTOP, "/lineup", "lineup-family"],
+      ["principal", DESKTOP, "/progress", "progress-dashboard"],
+      ["principal", DESKTOP, "/progress/students", "progress-students"],
+      ["parent", DESKTOP, "/progress", "progress-family"],
+      ["student", PHONE, "/progress", "progress-checkin-phone"],
     ];
     const states = {};
     for (const [who, device, p, name] of shots) {
@@ -366,6 +409,13 @@ const scenes = {
     }
     await sleep(600);
     await lp.screenshot({ path: path.join(OUT, "stills", "lineup-board.jpg"), type: "jpeg", quality: 85 });
+    // Progress: one student's profile.
+    await lp.goto(BASE + "/progress/students?flagged=1");
+    await lp.waitForLoadState("networkidle");
+    await lp.locator('main a[href^="/progress/students/"]', { hasText: "Lily Chen" }).first().click();
+    await lp.waitForLoadState("networkidle");
+    await sleep(600);
+    await lp.screenshot({ path: path.join(OUT, "stills", "progress-profile.jpg"), type: "jpeg", quality: 85 });
     await lctx.close();
     return [];
   },

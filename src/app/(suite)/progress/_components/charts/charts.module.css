@@ -1,0 +1,190 @@
+/* Hand-rolled charts. Primer tokens only, so light and dark mode just work. */
+
+.chart {
+  display: grid;
+  gap: var(--base-size-12);
+  min-width: 0;
+}
+.plot {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.svg {
+  display: block;
+  overflow: visible;
+  border-radius: var(--borderRadius-medium);
+}
+.svg:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.grid {
+  stroke: var(--borderColor-muted);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.crosshair {
+  stroke: var(--borderColor-emphasis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.axisText {
+  fill: var(--fgColor-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.valueText {
+  fill: var(--fgColor-default);
+  font-size: 12px;
+  font-weight: var(--base-text-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.endLabel {
+  fill: var(--fgColor-default);
+  font-size: 12px;
+  font-weight: var(--base-text-weight-medium);
+}
+/* 2px surface ring keeps dots legible where lines cross. */
+.dot {
+  stroke: var(--bgColor-default);
+  stroke-width: 2;
+}
+
+/* ---------- Legend ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base-size-4) var(--base-size-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-default);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--base-size-6);
+}
+.keyLine {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.keySquare {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 140px;
+  max-width: 240px;
+  padding: var(--base-size-8) var(--base-size-12);
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+  background: var(--overlay-bgColor, var(--bgColor-default));
+  box-shadow: var(--shadow-floating-small);
+  font-size: var(--text-body-size-small);
+  pointer-events: none;
+}
+.tooltipTitle {
+  margin-bottom: var(--base-size-4);
+  color: var(--fgColor-muted);
+}
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-6);
+}
+.tooltipLabel {
+  color: var(--fgColor-muted);
+}
+
+/* ---------- Segmented bars ---------- */
+.segRows {
+  display: grid;
+  gap: var(--base-size-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 13rem) 1fr;
+  align-items: center;
+  gap: var(--base-size-12);
+}
+.plot[data-stacked] .segRow {
+  grid-template-columns: 1fr;
+  gap: var(--base-size-4);
+}
+.segLabel {
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-default);
+}
+.segBar {
+  display: flex;
+  gap: 2px; /* surface gap between parts */
+  height: 28px;
+  min-width: 0;
+}
+.segment {
+  display: flex;
+  align-items: center;
+  flex-basis: 0;
+  min-width: 2px;
+  padding-inline: var(--base-size-6);
+  border-radius: var(--borderRadius-small);
+  font-size: 12px;
+  font-weight: var(--base-text-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.segment:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Table twin ---------- */
+.tableToggle summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--fgColor-accent);
+  font-size: var(--text-body-size-small);
+}
+.tableScroll {
+  margin-top: var(--base-size-8);
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-size-small);
+}
+.table th,
+.table td {
+  padding: var(--base-size-6) var(--base-size-8);
+  border-bottom: var(--borderWidth-thin) solid var(--borderColor-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+.table thead th {
+  color: var(--fgColor-muted);
+  font-weight: var(--base-text-weight-medium);
+}
+.table tbody th {
+  font-weight: var(--base-text-weight-normal);
+}
+.table [data-numeric] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

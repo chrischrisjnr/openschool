@@ -123,6 +123,67 @@ const PRODUCTS = {
       ["fete-give-phone", "Public donation page", true],
     ],
   },
+  lineup: {
+    name: "Lineup",
+    emoji: "🧩",
+    tagline: "Class placement",
+    replaces: "Class Solver and placement spreadsheets",
+    headline: "Next year's classes in an afternoon — balanced, fair, and every child with a friend.",
+    intro:
+      "Teachers add what they know, students choose friends, families share anything important. Lineup suggests balanced classes you can fine-tune by dragging.",
+    videos: [
+      {
+        file: "lineup-board",
+        title: "Arranging Year 4",
+        text: "The principal reviews teacher input and rules, auto-arranges two balanced classes, checks a student's friends and fine-tunes by dragging.",
+      },
+    ],
+    features: [
+      ["Auto-arrange", "Balances class sizes, gender, learning levels and support needs in under a second."],
+      ["Friendships first", "Students choose up to five friends; everyone gets at least one wherever possible."],
+      ["Keep apart · keep together", "Rules that auto-arrange never breaks, with private reasons for staff."],
+      ["Drag to fine-tune", "Move or lock students; balance figures and warnings update as you go."],
+      ["Family notes", "Parents can privately share anything the school should know."],
+      ["Export", "Download the final class lists as a spreadsheet."],
+    ],
+    stills: [
+      ["lineup-board", "Balanced classes"],
+      ["lineup-students", "Teacher input"],
+      ["lineup-rounds", "Placements"],
+      ["lineup-family", "A note from a family"],
+    ],
+  },
+  progress: {
+    name: "Progress",
+    emoji: "📈",
+    tagline: "Learning & wellbeing",
+    replaces: "SPA and TrackOne Studio",
+    headline: "Every student's learning and wellbeing, across the years, in one place.",
+    intro:
+      "NAPLAN, PAT, report grades, attendance, wellbeing check-ins and mentoring notes — with growth and cohort analysis that shows who needs support.",
+    videos: [
+      {
+        file: "progress-staff",
+        title: "Who needs support?",
+        text: "The principal checks a year level's NAPLAN and PAT growth, attendance and wellbeing, then opens a student's multi-year profile.",
+      },
+    ],
+    features: [
+      ["NAPLAN & PAT analysis", "Proficiency levels, scale scores and growth by class, year level and cohort."],
+      ["Students to check in on", "Flags low attendance, slow growth, wellbeing dips and follow-ups — with reasons."],
+      ["Multi-year profiles", "Every result, grade, attendance record and note for a student in one place."],
+      ["Wellbeing check-ins", "Students tell their teachers how their week is going, in a few seconds."],
+      ["Mentoring notes", "Private, staff-only notes with follow-up dates."],
+      ["Import results", "Upload PAT, NAPLAN and report grades from a spreadsheet."],
+    ],
+    stills: [
+      ["progress-dashboard", "School dashboard"],
+      ["progress-profile", "A student's multi-year profile"],
+      ["progress-students", "Every student at a glance"],
+      ["progress-family", "For families"],
+      ["progress-checkin-phone", "Weekly wellbeing check-in", true],
+    ],
+  },
 };
 
 const ICON = {
@@ -258,7 +319,8 @@ function productPage(key) {
   <ul class="checks">
     ${p.features.map(([t]) => `<li>${ICON.check}${esc(t)}</li>`).join("\n    ")}
   </ul>
-  <div class="strip" role="list" aria-label="${p.name} screens">
+  ${p.stills.length ? "" : "<!-- no screens yet -->"}
+  <div class="strip" role="list" aria-label="${p.name} screens"${p.stills.length ? "" : " hidden"}>
     ${p.stills
       .map(
         ([f, c, phone]) =>
@@ -322,7 +384,7 @@ function homePage() {
   <div class="wrap">
     <p class="kicker">Our mission</p>
     <h1>School money should go to students, not software subscriptions.</h1>
-    <p class="lede">Australian schools pay every year for apps to message families and chat, and fundraising platforms keep a share of what families give. Open Schools is a free, open-source replacement that any school can run, own and improve.</p>
+    <p class="lede">Australian schools pay every year for apps to message families, run chat groups, plan classes and track learning — and fundraising platforms keep a share of what families give. Open Schools is a free, open-source replacement that any school can run, own and improve.</p>
     <ul class="pillars">
       <li><strong>💸 Free forever</strong><span>No licence fees. No cut of donations.</span></li>
       <li><strong>🔒 The school owns it</strong><span>Family data stays with the school.</span></li>
@@ -345,7 +407,7 @@ function homePage() {
   </div>
 </section>
 <section id="apps" class="wrap apps" aria-labelledby="apps-title">
-  <h2 id="apps-title">Three apps, one login</h2>
+  <h2 id="apps-title">Five apps, one login</h2>
   ${Object.keys(PRODUCTS).map((k, i) => appRow(k, i)).join("")}
 </section>
 ${helpBuild(base)}
@@ -371,7 +433,7 @@ ${tryIt(base)}
   return page({
     title: "Open Schools — free, open-source software for Australian schools",
     description:
-      "School money should go to students, not software subscriptions. Free, open-source apps for school news and payments, community chat and fundraising.",
+      "School money should go to students, not software subscriptions. Free, open-source apps for school news and payments, community chat, fundraising, class placement and learning analytics.",
     base,
     active: null,
     body,
@@ -384,4 +446,4 @@ for (const key of Object.keys(PRODUCTS)) {
   fs.writeFileSync(path.join(ROOT, key, "index.html"), productPage(key));
 }
 fs.writeFileSync(path.join(ROOT, ".nojekyll"), "");
-console.log("✔ Built site/ (index, assemble, quad, fete)");
+console.log(`✔ Built site/ (index, ${Object.keys(PRODUCTS).join(", ")})`);
