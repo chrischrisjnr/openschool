@@ -264,6 +264,42 @@ const scenes = {
     return [path.join(OUT, "fete-school-a.webm"), v2];
   },
 
+  /** Lineup: the principal arranges next year's Year 4 classes. */
+  async "lineup-board"(b) {
+    const r = await record(b, { outDir: OUT, device: DESKTOP, state: await signIn(b, PEOPLE.principal) });
+    const s = r.scene;
+    await s.goto("/lineup");
+    await s.caption("Lineup: planning next year's classes, without the spreadsheets.", "Lineup · class placement");
+    await s.wait(2600);
+    await s.click(s.page.locator('main a[href^="/lineup/"]', { hasText: "Year 4" }).first(), { after: 1200 });
+    await s.click(s.page.getByRole("link", { name: "Students" }).first(), { after: 1200 });
+    await s.caption("Teachers add what they know: learning level, support needs, private notes.");
+    await s.wait(2800);
+    await s.click(s.page.getByRole("link", { name: "Rules & notes" }).first(), { after: 1200 });
+    await s.caption("Keep-apart rules, notes from families and every student's friend choices.");
+    await s.wait(2200);
+    await s.scroll(520);
+    await s.wait(1800);
+    await s.scroll(-2000, { duration: 500 });
+    await s.click(s.page.getByRole("link", { name: "Board" }).first(), { after: 1200 });
+    await s.caption("One click suggests balanced classes…");
+    await s.wait(1600);
+    await s.click(s.page.getByRole("button", { name: "Auto-arrange" }), { after: 2600 });
+    await s.caption("…every rule kept, every child with a friend, needs spread fairly.");
+    await s.wait(3200);
+    await s.click(s.page.locator('main section[aria-label="4A"] button[aria-pressed]').nth(3), { after: 900 });
+    await s.caption("Tap a student to see their friends, rules and family notes.");
+    await s.wait(3200);
+    await s.click(s.page.getByRole("button", { name: "Close" }), { after: 600 });
+    await s.caption("Fine-tune by dragging — the balance figures update as you go.");
+    await s.drag(
+      s.page.locator('main section[aria-label="4A"] li').nth(1),
+      s.page.locator('main section[aria-label="4B"]'),
+    );
+    await s.wait(3200);
+    return r.finish("lineup-board");
+  },
+
   /** Still screenshots for the gallery. */
   async stills(b) {
     const shots = [
@@ -279,6 +315,8 @@ const scenes = {
       ["parent", DESKTOP, "/fete", "fete-family"],
       ["student", DESKTOP, "/fete", "fete-student"],
       ["principal", DESKTOP, "/fete", "fete-staff"],
+      ["principal", DESKTOP, "/lineup", "lineup-rounds"],
+      ["parent", DESKTOP, "/lineup", "lineup-family"],
     ];
     const states = {};
     for (const [who, device, p, name] of shots) {
@@ -309,6 +347,26 @@ const scenes = {
     await sleep(600);
     await page.screenshot({ path: path.join(OUT, "stills", "fete-give-phone.jpg"), type: "jpeg", quality: 85 });
     await ctx.close();
+
+    // Lineup: the teacher-input table and an arranged board (arranges if needed).
+    const lctx = await b.newContext({ viewport: DESKTOP, deviceScaleFactor: 2, storageState: states.principal, locale: "en-AU", timezoneId: "Australia/Melbourne" });
+    const lp = await lctx.newPage();
+    await lp.goto(BASE + "/lineup");
+    await lp.locator('main a[href^="/lineup/"]', { hasText: "Year 4" }).first().click();
+    await lp.waitForLoadState("networkidle");
+    const board = lp.url();
+    await lp.goto(board + "/students");
+    await lp.waitForLoadState("networkidle");
+    await lp.screenshot({ path: path.join(OUT, "stills", "lineup-students.jpg"), type: "jpeg", quality: 85 });
+    await lp.goto(board);
+    await lp.waitForLoadState("networkidle");
+    if (await lp.locator('main section[aria-label="Not placed"]').count()) {
+      await lp.getByRole("button", { name: "Auto-arrange" }).click();
+      await lp.locator('main section[aria-label="Not placed"]').waitFor({ state: "detached" });
+    }
+    await sleep(600);
+    await lp.screenshot({ path: path.join(OUT, "stills", "lineup-board.jpg"), type: "jpeg", quality: 85 });
+    await lctx.close();
     return [];
   },
 };

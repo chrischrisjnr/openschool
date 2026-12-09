@@ -61,6 +61,8 @@
 .product[data-product="assemble"]:hover { border-color: var(--borderColor-accent-emphasis); }
 .product[data-product="quad"]:hover { border-color: var(--borderColor-done-emphasis); }
 .product[data-product="fete"]:hover { border-color: var(--borderColor-severe-emphasis); }
+.product[data-product="lineup"]:hover { border-color: var(--borderColor-success-emphasis); }
+.product[data-product="progress"]:hover { border-color: var(--borderColor-sponsors-emphasis); }
 .product:focus-visible {
   outline: 2px solid var(--focus-outlineColor);
   outline-offset: 2px;
@@ -106,6 +108,8 @@
 .product[data-product="assemble"] .open { color: var(--os-assemble); }
 .product[data-product="quad"] .open { color: var(--os-quad); }
 .product[data-product="fete"] .open { color: var(--os-fete); }
+.product[data-product="lineup"] .open { color: var(--os-lineup); }
+.product[data-product="progress"] .open { color: var(--os-progress); }
 
 .footer {
   margin-top: var(--base-size-40);

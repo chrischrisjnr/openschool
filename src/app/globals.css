@@ -15,6 +15,10 @@
   --os-quad-bg: var(--bgColor-done-muted);
   --os-fete: var(--fgColor-severe);
   --os-fete-bg: var(--bgColor-severe-muted);
+  --os-lineup: var(--fgColor-success);
+  --os-lineup-bg: var(--bgColor-success-muted);
+  --os-progress: var(--fgColor-sponsors);
+  --os-progress-bg: var(--bgColor-sponsors-muted);
   --os-header-height: 56px;
 }
 

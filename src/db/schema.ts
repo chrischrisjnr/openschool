@@ -1,9 +1,9 @@
 /**
  * Open Schools database schema.
  *
- * One database serves the whole suite (Assemble, Quad and Fete) so that a
- * family has a single login and the same students, classes and houses are
- * shared by every app.
+ * One database serves the whole suite (Assemble, Quad, Fete, Lineup and
+ * Progress) so that a family has a single login and the same students,
+ * classes and houses are shared by every app.
  *
  * Conventions
  * - Primary keys are short random strings (see `newId()` in ./ids.ts).
@@ -16,7 +16,6 @@
  *     audienceId   = null for school/staff, the year number as text for
  *                    'year', or the class / house id.
  */
-import { sql } from "drizzle-orm";
 import {
   index,
   integer,
@@ -26,11 +25,15 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
+/**
+ * Creation time, set by the app (not the database) so the app's clock is the
+ * source of truth — including the demo clock. Drizzle prefers a column's SQL
+ * default over `$defaultFn`, so none is declared here. (Databases created by
+ * the first migration still carry an SQL default; it's never used by the app.)
+ */
 const createdAt = () =>
   integer("created_at", { mode: "timestamp_ms" })
     .notNull()
-    .default(sql`(unixepoch('subsec') * 1000)`)
-    // Set from JS so the app's clock (incl. the demo clock) is the source of truth.
     .$defaultFn(() => new Date());
 
 export type Role = "admin" | "staff" | "parent" | "student";
@@ -652,6 +655,211 @@ export const fetePointAwards = sqliteTable("fete_point_awards", {
   }),
   createdAt: createdAt(),
 });
+
+/* ------------------------------------------------------------------ */
+/* Lineup: class placement for next year                               */
+/* ------------------------------------------------------------------ */
+
+export type PlacementStatus = "collecting" | "arranging" | "final";
+
+/**
+ * A placement round: sorting one year level's students into next year's
+ * classes, e.g. "2027 classes · Year 4" (current Year 3 → 4A, 4B).
+ */
+export const placementRounds = sqliteTable(
+  "placement_rounds",
+  {
+    id: text("id").primaryKey(),
+    schoolId: text("school_id")
+      .notNull()
+      .references(() => schools.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** The students' current year level (0 = Foundation). */
+    fromYearLevel: integer("from_year_level").notNull(),
+    /** Names of next year's classes, in order, as a JSON array e.g. ["4A","4B"]. */
+    classNames: text("class_names", { mode: "json" }).$type<string[]>().notNull(),
+    /** How many friends each student may nominate (0 turns nominations off). */
+    friendsPerStudent: integer("friends_per_student").notNull().default(3),
+    /** Students can nominate friends while true. */
+    studentsOpen: integer("students_open", { mode: "boolean" }).notNull().default(true),
+    /** Families can send a private note about their child while true. */
+    familiesOpen: integer("families_open", { mode: "boolean" }).notNull().default(true),
+    status: text("status").$type<PlacementStatus>().notNull().default("collecting"),
+    createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
+    finalisedAt: integer("finalised_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("placement_rounds_school_idx").on(t.schoolId)],
+);
+
+/**
+ * One row per student in a round: what teachers know about them (used to
+ * balance classes) and which class they are currently placed in.
+ */
+export const placementStudents = sqliteTable(
+  "placement_students",
+  {
+    roundId: text("round_id")
+      .notNull()
+      .references(() => placementRounds.id, { onDelete: "cascade" }),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    /** Optional, only used to balance classes: 'f' | 'm' | 'x'. */
+    gender: text("gender").$type<"f" | "m" | "x">(),
+    /** 1 = working towards, 2 = at level, 3 = above level. */
+    academic: integer("academic"),
+    learningSupport: integer("learning_support", { mode: "boolean" }).notNull().default(false),
+    /** Needs a calm, structured room / extra behaviour support. */
+    behaviour: integer("behaviour", { mode: "boolean" }).notNull().default(false),
+    /** English as an additional language. */
+    eal: integer("eal", { mode: "boolean" }).notNull().default(false),
+    /** Staff-only notes (never shown to families). */
+    notes: text("notes"),
+    /** Index into the round's classNames; null = not placed yet. */
+    placedClass: integer("placed_class"),
+    /** Locked placements are never moved by auto-arrange. */
+    locked: integer("locked", { mode: "boolean" }).notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.roundId, t.studentId] })],
+);
+
+export type PlacementLinkKind = "friend" | "together" | "apart";
+
+/**
+ * Relationships between two students in a round:
+ * - friend: the student nominated `otherId` (directional, ranked)
+ * - together / apart: a staff rule (stored once per pair)
+ */
+export const placementLinks = sqliteTable(
+  "placement_links",
+  {
+    id: text("id").primaryKey(),
+    roundId: text("round_id")
+      .notNull()
+      .references(() => placementRounds.id, { onDelete: "cascade" }),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    otherId: text("other_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<PlacementLinkKind>().notNull(),
+    /** 1 = first choice (friends only). */
+    rank: integer("rank").notNull().default(1),
+    /** Why a staff rule exists (staff only). */
+    reason: text("reason"),
+    createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("placement_links_round_idx").on(t.roundId, t.kind)],
+);
+
+/** A private note from a family to the school about their child's placement. */
+export const placementRequests = sqliteTable(
+  "placement_requests",
+  {
+    id: text("id").primaryKey(),
+    roundId: text("round_id")
+      .notNull()
+      .references(() => placementRounds.id, { onDelete: "cascade" }),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    body: text("body").notNull(),
+    /** Staff tick a note off once they've taken it into account. */
+    considered: integer("considered", { mode: "boolean" }).notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index("placement_requests_round_idx").on(t.roundId, t.studentId)],
+);
+
+/* ------------------------------------------------------------------ */
+/* Progress: learning growth, wellbeing and mentoring over the years   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * - naplan:  a NAPLAN result for one domain (score = scaled score,
+ *            level = proficiency level)
+ * - pat:     a PAT result (subject "Reading" | "Maths"; score = scale score)
+ * - grade:   a teacher's report grade for a subject (level = "A".."E")
+ */
+export type AssessmentKind = "naplan" | "pat" | "grade";
+export type NaplanLevel = "exceeding" | "strong" | "developing" | "needs_support";
+
+export const assessments = sqliteTable(
+  "assessments",
+  {
+    id: text("id").primaryKey(),
+    schoolId: text("school_id")
+      .notNull()
+      .references(() => schools.id, { onDelete: "cascade" }),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<AssessmentKind>().notNull(),
+    /** NAPLAN domain ("Reading", "Numeracy"…), PAT test or report subject. */
+    subject: text("subject").notNull(),
+    /** YYYY-MM-DD the assessment was sat / the report was issued. */
+    takenOn: text("taken_on").notNull(),
+    /** The student's year level at the time. */
+    yearLevel: integer("year_level").notNull(),
+    /** Scale or scaled score (PAT, NAPLAN); null for grades. */
+    score: integer("score"),
+    /** NAPLAN proficiency level or report grade. */
+    level: text("level"),
+    /** e.g. "2026 Semester 1" for report grades. */
+    period: text("period"),
+    source: text("source").$type<"import" | "manual">().notNull().default("manual"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("assessments_student_idx").on(t.studentId, t.kind),
+    index("assessments_school_idx").on(t.schoolId, t.kind, t.takenOn),
+  ],
+);
+
+/** A short weekly "how are you going?" check-in, by the student or a teacher. */
+export const wellbeingCheckins = sqliteTable(
+  "wellbeing_checkins",
+  {
+    id: text("id").primaryKey(),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    /** Monday of the week, YYYY-MM-DD. */
+    weekOf: text("week_of").notNull(),
+    /** 1 (really tough) … 5 (great). */
+    mood: integer("mood").notNull(),
+    /** Optional words from the student; visible to staff only. */
+    note: text("note"),
+    recordedBy: text("recorded_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("wellbeing_student_week_idx").on(t.studentId, t.weekOf)],
+);
+
+export type MentorNoteCategory = "academic" | "wellbeing" | "behaviour" | "family" | "goal";
+
+/** Staff-only mentoring and pastoral notes about a student. */
+export const mentorNotes = sqliteTable(
+  "mentor_notes",
+  {
+    id: text("id").primaryKey(),
+    studentId: text("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    authorId: text("author_id").references(() => users.id, { onDelete: "set null" }),
+    category: text("category").$type<MentorNoteCategory>().notNull(),
+    body: text("body").notNull(),
+    /** Optional YYYY-MM-DD to check in again. */
+    followUpOn: text("follow_up_on"),
+    resolved: integer("resolved", { mode: "boolean" }).notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index("mentor_notes_student_idx").on(t.studentId)],
+);
 
 export type School = typeof schools.$inferSelect;
 export type User = typeof users.$inferSelect;

@@ -10,6 +10,8 @@ const codespaceHost =
 const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3"],
   poweredByHeader: false,
+  // Lets two dev servers run side by side (e.g. NEXT_DIST_DIR=.next-alt).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Self-contained server build for Docker / any Node host.
   output: "standalone",
   ...(codespaceHost

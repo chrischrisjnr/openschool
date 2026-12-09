@@ -3,13 +3,15 @@
 **Free, open-source software for Australian school communities** — so schools can
 spend their budget on students instead of software subscriptions.
 
-Open Schools is one website with three apps that share a single login:
+Open Schools is one website with five apps that share a single login:
 
 | | App | What it does | Replaces |
 |---|---|---|---|
 | 📣 | **Assemble** | Notices, calendar, permission slips & payments, attendance and absence notes | Compass, Xuno, Sentral parent portal, Operoo |
 | 💬 | **Quad** | Friendly chat spaces for each class, year level, the P&C and interest groups, plus private messages with teachers | Facebook groups, WhatsApp chats, Slack |
 | ❤️ | **Fete** | Fundraising for colour runs, fun runs and readathons — every student gets a page and QR code, with class, year and house leaderboards and points | Commercial fun-run fundraising platforms |
+| 🧩 | **Lineup** | Next year's class placement — teacher input, student friend choices, family notes and keep-apart rules, then balanced classes with one click and drag-and-drop fine-tuning | Class Solver, placement spreadsheets and sticky notes |
+| 📈 | **Progress** | NAPLAN, PAT, report grades, attendance, wellbeing check-ins and mentoring notes across the years — growth, cohorts and who needs support | SPA (School Performance Analytics), TrackOne Studio |
 
 Built with GitHub's [Primer design system](https://primer.style), so it's clean,
 accessible and works in light and dark mode on phones, tablets and computers.
@@ -18,8 +20,10 @@ accessible and works in light and dark mode on phones, tablets and computers.
 
 **[Watch the demos →](https://chrischrisjnr.github.io/openschool/)** — short videos of
 [Assemble](https://chrischrisjnr.github.io/openschool/assemble/),
-[Quad](https://chrischrisjnr.github.io/openschool/quad/) and
-[Fete](https://chrischrisjnr.github.io/openschool/fete/) being used at a made-up school.
+[Quad](https://chrischrisjnr.github.io/openschool/quad/),
+[Fete](https://chrischrisjnr.github.io/openschool/fete/),
+[Lineup](https://chrischrisjnr.github.io/openschool/lineup/) and
+[Progress](https://chrischrisjnr.github.io/openschool/progress/) being used at a made-up school.
 
 [![Open the live demo in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/chrischrisjnr/openschool?quickstart=1)
 
@@ -126,6 +130,8 @@ Ideas and known gaps, roughly in priority order — contributions welcome:
 - Parent–teacher interview booking
 - Multi-server real-time chat (Quad currently runs on a single server process)
 - Translations for families who speak languages other than English
+- Lineup: when a placement is final, roll students into next year's classes in one step
+- Progress: import straight from NAPLAN Online and ACER PAT exports, and curriculum progressions
 
 ## Help build it
 

@@ -116,6 +116,23 @@ class Scene {
     await sleep(300);
   }
 
+  /** Drag one element onto another with a visible, human-speed cursor (HTML5 drag and drop). */
+  async drag(source, target, { targetOffset = { x: 80, y: 60 } } = {}) {
+    await this.point(source);
+    await this.page.mouse.down();
+    await sleep(200);
+    const tLoc = typeof target === "string" ? this.page.locator(target).first() : target;
+    const box = await tLoc.boundingBox();
+    if (!box) throw new Error(`No box for drop target`);
+    const x = box.x + targetOffset.x;
+    const y = box.y + targetOffset.y;
+    await this.page.mouse.move(x, y, { steps: 36 });
+    await sleep(250);
+    await this.page.mouse.up();
+    this.pos = { x, y };
+    await this.settle(700);
+  }
+
   /** Smoothly scroll the page by `dy` pixels. */
   async scroll(dy, { duration = 900 } = {}) {
     await this.page.evaluate(

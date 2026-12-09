@@ -1,10 +1,16 @@
 "use client";
 
-import { CommentDiscussionIcon, HeartIcon, MegaphoneIcon } from "@primer/octicons-react";
+import { ColumnsIcon, CommentDiscussionIcon, GraphIcon, HeartIcon, MegaphoneIcon } from "@primer/octicons-react";
 import styles from "./shell.module.css";
 import type { ProductKey } from "./products";
 
-const ICONS = { assemble: MegaphoneIcon, quad: CommentDiscussionIcon, fete: HeartIcon };
+const ICONS = {
+  assemble: MegaphoneIcon,
+  quad: CommentDiscussionIcon,
+  fete: HeartIcon,
+  lineup: ColumnsIcon,
+  progress: GraphIcon,
+};
 
 /** The coloured square logo used for each Open Schools product. */
 export function ProductMark({ product, size = 28 }: { product: ProductKey; size?: number }) {
@@ -22,8 +28,8 @@ export function ProductMark({ product, size = 28 }: { product: ProductKey; size?
 }
 
 /**
- * The Open Schools suite logo: a square (Assemble), a circle (Quad) and a
- * triangle (Fete) — simple shapes, like building blocks in a classroom.
+ * The Open Schools suite logo: a square, a circle and a triangle — simple
+ * shapes, like building blocks in a classroom.
  */
 export function SuiteMark({ size = 28 }: { size?: number }) {
   return (
