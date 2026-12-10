@@ -13,7 +13,7 @@
   --assemble: #0969da;
   --quad: #8250df;
   --fete: #bc4c00;
-  --lineup: #1a7f37;
+  --gather: #1a7f37;
   --progress: #bf3989;
   --radius: 12px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
@@ -33,14 +33,14 @@
     --assemble: #4493f8;
     --quad: #ab7df8;
     --fete: #f0883e;
-    --lineup: #3fb950;
+    --gather: #3fb950;
     --progress: #db61a2;
   }
 }
 .theme-assemble { --accent: var(--assemble); }
 .theme-quad { --accent: var(--quad); }
 .theme-fete { --accent: var(--fete); }
-.theme-lineup { --accent: var(--lineup); }
+.theme-gather { --accent: var(--gather); }
 .theme-progress { --accent: var(--progress); }
 
 * { box-sizing: border-box; }
@@ -80,7 +80,7 @@ h2 { font-size: 1.6rem; margin: 3.5rem 0 1.25rem; }
 .top .nav-assemble { --accent: var(--assemble); }
 .top .nav-quad { --accent: var(--quad); }
 .top .nav-fete { --accent: var(--fete); }
-.top .nav-lineup { --accent: var(--lineup); }
+.top .nav-gather { --accent: var(--gather); }
 .top .nav-progress { --accent: var(--progress); }
 @media (max-width: 560px) {
   .brand span, .gh span { display: none; }
@@ -208,7 +208,7 @@ h2 { font-size: 1.6rem; margin: 3.5rem 0 1.25rem; }
 a.theme-assemble { color: var(--assemble); }
 a.theme-quad { color: var(--quad); }
 a.theme-fete { color: var(--fete); }
-a.theme-lineup { color: var(--lineup); }
+a.theme-gather { color: var(--gather); }
 a.theme-progress { color: var(--progress); }
 .frame video { width: 100%; height: auto; aspect-ratio: 16 / 10; }
 .frame-phone video { aspect-ratio: 390 / 844; }

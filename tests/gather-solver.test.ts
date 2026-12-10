@@ -9,6 +9,7 @@ import {
   type SolverInput,
   type SolverStudent,
 } from "../src/lib/gather/solver";
+import { buildGraph } from "../src/lib/gather/graph";
 
 /** A realistic year level: n students with mixed genders, levels and needs, each nominating 3 friends. */
 function cohort(n: number, classCount: number, seed = 7): SolverInput {
@@ -98,5 +99,44 @@ describe("Gather solver", () => {
     assert.deepEqual(solve({ classCount: 2, students: [], friends: {}, together: [], apart: [] }).placement, {});
     const one = cohort(5, 1);
     assert.deepEqual(new Set(Object.values(solve(one).placement)), new Set([0]));
+  });
+});
+
+describe("Gather relationship graph", () => {
+  const students = [
+    { id: "a", name: "Ann A", firstName: "Ann", cluster: 0 },
+    { id: "b", name: "Ben B", firstName: "Ben", cluster: 0 },
+    { id: "c", name: "Cat C", firstName: "Cat", cluster: 1 },
+    { id: "d", name: "Dan D", firstName: "Dan", cluster: -1 },
+  ];
+  const friends = { a: ["b", "c"], b: ["a"], c: ["a"], d: ["zzz"] };
+
+  test("mutual choices become one edge; one-way choices keep direction", () => {
+    const g = buildGraph(students, friends, []);
+    const f = g.edges.filter((e) => e.kind === "friend");
+    assert.equal(f.length, 2, "a<->b and a<->c, each drawn once");
+    assert.ok(f.every((e) => e.kind === "friend" && e.mutual));
+    assert.equal(f.find((e) => [e.source, e.target].includes("c"))?.sameClass, false);
+  });
+
+  test("ignores unknown students and counts friends in the same class", () => {
+    const g = buildGraph(students, friends, [{ a: "a", b: "c", kind: "apart" }]);
+    const ann = g.nodes.find((n) => n.id === "a")!;
+    assert.equal(ann.chose, 2);
+    assert.equal(ann.choseTogether, 1);
+    assert.equal(g.nodes.find((n) => n.id === "d")!.chose, 0, "a friend outside the round doesn't count");
+    assert.equal(g.edges.filter((e) => e.kind === "apart").length, 1);
+  });
+
+  test("is deterministic, keeps nodes on the canvas and groups by class", () => {
+    const one = buildGraph(students, friends, []);
+    const two = buildGraph(students, friends, []);
+    assert.deepEqual(one.nodes, two.nodes);
+    for (const n of one.nodes) {
+      assert.ok(n.x >= 0 && n.x <= one.width && n.y >= 0 && n.y <= one.height);
+    }
+    assert.deepEqual(one.clusters.map((c) => c.index), [-1, 0, 1], "unplaced first, then classes");
+    const stacked = buildGraph(students, friends, [], { maxColumns: 1 });
+    assert.ok(stacked.height > stacked.width, "phones stack classes vertically");
   });
 });

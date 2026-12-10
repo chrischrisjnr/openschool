@@ -25,8 +25,8 @@ import {
 import { autoArrange, moveStudent, setLocked } from "../actions";
 import styles from "../_components/gather.module.css";
 
-type Rule = { id: string; a: string; b: string; kind: "together" | "apart"; reason: string | null };
-type Request = { studentId: string; from: string | null; body: string };
+export type Rule = { id: string; a: string; b: string; kind: "together" | "apart"; reason: string | null };
+export type Request = { studentId: string; from: string | null; body: string };
 
 type Props = {
   roundId: string;
@@ -347,7 +347,8 @@ function Figures({ f }: { f: ClassFigures }) {
   );
 }
 
-function Details({
+/** The "about this student" panel, shared by the board and the graph. */
+export function Details({
   student,
   className,
   friends,

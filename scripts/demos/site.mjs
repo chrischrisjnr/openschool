@@ -123,19 +123,19 @@ const PRODUCTS = {
       ["fete-give-phone", "Public donation page", true],
     ],
   },
-  lineup: {
-    name: "Lineup",
+  gather: {
+    name: "Gather",
     emoji: "🧩",
     tagline: "Class placement",
     replaces: "Class Solver and placement spreadsheets",
     headline: "Next year's classes in an afternoon — balanced, fair, and every child with a friend.",
     intro:
-      "Teachers add what they know, students choose friends, families share anything important. Lineup suggests balanced classes you can fine-tune by dragging.",
+      "Teachers add what they know, students choose friends, families share anything important. Gather suggests balanced classes you can fine-tune by dragging.",
     videos: [
       {
-        file: "lineup-board",
+        file: "gather-board",
         title: "Arranging Year 4",
-        text: "The principal reviews teacher input and rules, auto-arranges two balanced classes, checks a student's friends and fine-tunes by dragging.",
+        text: "The principal reviews teacher input and rules, auto-arranges two balanced classes, fine-tunes by dragging, then explores the relationship graph.",
       },
     ],
     features: [
@@ -143,14 +143,16 @@ const PRODUCTS = {
       ["Friendships first", "Students choose up to five friends; everyone gets at least one wherever possible."],
       ["Keep apart · keep together", "Rules that auto-arrange never breaks, with private reasons for staff."],
       ["Drag to fine-tune", "Move or lock students; balance figures and warnings update as you go."],
+      ["Relationship graph", "See every friendship and rule as a network, grouped by class."],
       ["Family notes", "Parents can privately share anything the school should know."],
       ["Export", "Download the final class lists as a spreadsheet."],
     ],
     stills: [
-      ["lineup-board", "Balanced classes"],
-      ["lineup-students", "Teacher input"],
-      ["lineup-rounds", "Placements"],
-      ["lineup-family", "A note from a family"],
+      ["gather-board", "Balanced classes"],
+      ["gather-graph", "Relationship graph"],
+      ["gather-students", "Teacher input"],
+      ["gather-rounds", "Placements"],
+      ["gather-family", "A note from a family"],
     ],
   },
   progress: {
@@ -230,7 +232,7 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap foot-inner">
-    <p><strong>Open Schools</strong> is free, open-source software for Australian schools, licensed under AGPL-3.0.</p>
+    <p><strong>Open Schools</strong> is an open-source school software suite for Australian schools, licensed under AGPL-3.0.</p>
     <p>The demos show a made-up school, Wattle Creek Primary. Every name is fictional and no real money changes hands.</p>
     <p><a href="${REPO}">Source code</a> · <a href="${CODESPACES}">Try it live</a> · <a href="${REPO}#readme">Set it up for your school</a> · <a href="${CONTRIBUTING}">Help build it</a></p>
   </div>
@@ -277,7 +279,7 @@ const tryIt = (base) => `
   <div class="wrap try">
     <div>
       <h2 id="try">Try the real thing</h2>
-      <p>Open a live copy of the demo school in your browser — free, with a GitHub account. It takes about two minutes to start, then sign in as a parent, teacher, student or the principal with one click.</p>
+      <p>Open a live copy of the demo school in your browser with a GitHub account. It takes about two minutes to start, then sign in as a parent, teacher, student or the principal with one click.</p>
     </div>
     <div class="actions">
       <a class="btn btn-primary" href="${CODESPACES}">${ICON.play}Open the live demo</a>
@@ -296,7 +298,7 @@ function productPage(key) {
     <p class="kicker"><span class="dot"></span>${p.emoji} ${p.name} · ${p.tagline}</p>
     <h1>${esc(p.headline)}</h1>
     <p class="lede">${esc(p.intro)}</p>
-    <p class="replaces">A free replacement for ${esc(p.replaces)}.</p>
+    <p class="replaces">An open-source alternative to ${esc(p.replaces)}.</p>
   </div>
 </section>
 <section class="wrap pdemos" aria-label="Demo videos">
@@ -333,7 +335,7 @@ function productPage(key) {
   <div class="wrap next">
     <div>
       <h2>Try it live</h2>
-      <p>A working copy of the demo school in your browser, free with a GitHub account.</p>
+      <p>A working copy of the demo school in your browser, with a GitHub account.</p>
       <a class="btn btn-primary" href="${CODESPACES}">${ICON.play}Open the live demo</a>
     </div>
     <div>
@@ -382,11 +384,11 @@ function homePage() {
   const body = `
 <section class="hero hero-home">
   <div class="wrap">
-    <p class="kicker">Our mission</p>
-    <h1>School money should go to students, not software subscriptions.</h1>
-    <p class="lede">Australian schools pay every year for apps to message families, run chat groups, plan classes and track learning — and fundraising platforms keep a share of what families give. Open Schools is a free, open-source replacement that any school can run, own and improve.</p>
+    <p class="kicker">Open-source school software</p>
+    <h1>An open-source school software suite to make your school shine.</h1>
+    <p class="lede">Open Schools brings school news and payments, community chat, fundraising, class placement and learning analytics together — one place, one login, for families, students and staff. Any school can run it, own it and help make it better.</p>
     <ul class="pillars">
-      <li><strong>💸 Free forever</strong><span>No licence fees. No cut of donations.</span></li>
+      <li><strong>✨ Everything in one place</strong><span>Five apps that work together, with one login.</span></li>
       <li><strong>🔒 The school owns it</strong><span>Family data stays with the school.</span></li>
       <li><strong>🤝 Built together</strong><span>Shaped in the open by teachers, parents and developers.</span></li>
     </ul>
@@ -431,9 +433,9 @@ ${tryIt(base)}
   })();
 </script>`;
   return page({
-    title: "Open Schools — free, open-source software for Australian schools",
+    title: "Open Schools — open-source school software to make your school shine",
     description:
-      "School money should go to students, not software subscriptions. Free, open-source apps for school news and payments, community chat, fundraising, class placement and learning analytics.",
+      "An open-source school software suite to make your school shine: school news and payments, community chat, fundraising, class placement and learning analytics.",
     base,
     active: null,
     body,

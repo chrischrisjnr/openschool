@@ -297,6 +297,13 @@ const scenes = {
       s.page.locator('main section[aria-label="4B"]'),
     );
     await s.wait(3200);
+    await s.click(s.page.getByRole("link", { name: "Graph" }).first(), { after: 1500 });
+    await s.caption("The graph shows every friendship and rule — who's connected to whom, class by class.");
+    await s.wait(2600);
+    await s.point(s.page.locator('main g[role="button"]').nth(4));
+    await s.wait(2600);
+    await s.point(s.page.locator('main g[role="button"]').nth(15));
+    await s.wait(2600);
     return r.finish("gather-board");
   },
 
@@ -409,6 +416,11 @@ const scenes = {
     }
     await sleep(600);
     await lp.screenshot({ path: path.join(OUT, "stills", "gather-board.jpg"), type: "jpeg", quality: 85 });
+    await lp.goto(board + "/graph");
+    await lp.waitForLoadState("networkidle");
+    await lp.locator('main g[role="button"]').nth(4).hover();
+    await sleep(500);
+    await lp.screenshot({ path: path.join(OUT, "stills", "gather-graph.jpg"), type: "jpeg", quality: 85 });
     // Progress: one student's profile.
     await lp.goto(BASE + "/progress/students?flagged=1");
     await lp.waitForLoadState("networkidle");

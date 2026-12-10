@@ -1,0 +1,87 @@
+/* Gather relationship graph — Primer tokens only, so light and dark both work. */
+.wrap { display: grid; gap: var(--base-size-12); }
+.summary { margin: 0; color: var(--fgColor-default); max-width: 80ch; }
+.muted { color: var(--fgColor-muted); }
+.hint { margin: 0; color: var(--fgColor-muted); font-size: var(--text-body-size-small); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--base-size-8); }
+.toggles { display: flex; flex-wrap: wrap; gap: var(--base-size-4) var(--base-size-16); border: 0; margin: 0; padding: 0; }
+.toggles label { display: inline-flex; align-items: center; gap: var(--base-size-6); }
+.zoom { display: flex; gap: var(--base-size-4); }
+
+/* Line samples in the legend match the lines in the graph. */
+.key { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--fgColor-muted); }
+.key[data-kind="apart"] { border-top: 3px dashed var(--fgColor-danger); }
+.key[data-kind="together"] { border-top: 3px solid var(--fgColor-success); }
+
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--base-size-4) var(--base-size-16); font-size: var(--text-body-size-small); }
+.legend li { display: inline-flex; align-items: center; gap: var(--base-size-6); }
+.swatch { width: 12px; height: 12px; border-radius: 50%; }
+.ringKey { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fgColor-attention); }
+
+.canvas {
+  position: relative;
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-large);
+  background: var(--bgColor-default);
+  overflow: hidden;
+}
+.svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.background { fill: transparent; cursor: grab; }
+.background:active { cursor: grabbing; }
+
+.halo { opacity: 0.07; }
+.clusterLabel {
+  text-anchor: middle;
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--fgColor-default);
+}
+
+.edge { stroke: var(--fgColor-muted); stroke-width: 1.4; opacity: 0.55; transition: opacity 120ms ease; }
+.edge[data-across] { stroke-dasharray: 2 4; opacity: 0.4; }
+.edge[data-mutual] { stroke-width: 2.6; }
+.edge[data-kind="apart"] { stroke: var(--fgColor-danger); stroke-width: 2.6; stroke-dasharray: 7 5; opacity: 0.9; }
+.edge[data-kind="together"] { stroke: var(--fgColor-success); stroke-width: 3; stroke-dasharray: none; opacity: 0.9; }
+.edge[data-lit] { opacity: 1; }
+.edge[data-lit][data-kind="friend"] { stroke: var(--fgColor-accent); }
+.edge[data-dim] { opacity: 0.08; }
+
+.node { cursor: pointer; outline: none; transition: opacity 120ms ease; }
+.node[data-dim] { opacity: 0.25; }
+.hit { fill: transparent; }
+/* 2px surface ring keeps overlapping dots distinct. */
+.dot { stroke: var(--bgColor-default); stroke-width: 2; }
+.ring { fill: none; stroke: var(--fgColor-attention); stroke-width: 2.5; }
+.node[data-selected] .dot, .node:focus-visible .dot { stroke: var(--fgColor-default); stroke-width: 3; }
+.nodeLabel {
+  text-anchor: middle;
+  font-size: 11px;
+  fill: var(--fgColor-default);
+  paint-order: stroke;
+  stroke: var(--bgColor-default);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: var(--base-size-8);
+  right: var(--base-size-8);
+  max-width: 280px;
+  padding: var(--base-size-8) var(--base-size-12);
+  border-radius: var(--borderRadius-medium);
+  background: var(--bgColor-emphasis);
+  color: var(--fgColor-onEmphasis);
+  font-size: var(--text-body-size-small);
+  pointer-events: none;
+  box-shadow: var(--shadow-floating-small);
+}
+
+.table summary { cursor: pointer; color: var(--fgColor-accent); font-size: var(--text-body-size-small); }
+.tableWrap { overflow-x: auto; margin-top: var(--base-size-8); border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); }
+.tableWrap table { width: 100%; border-collapse: collapse; font-size: var(--text-body-size-small); }
+.tableWrap th, .tableWrap td { padding: var(--base-size-6) var(--base-size-8); border-bottom: 1px solid var(--borderColor-muted); text-align: left; vertical-align: top; }
+.tableWrap thead th { background: var(--bgColor-muted); }
+.tableWrap tbody th { font-weight: var(--base-text-weight-normal); white-space: nowrap; }

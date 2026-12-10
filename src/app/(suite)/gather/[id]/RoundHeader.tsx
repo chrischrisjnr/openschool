@@ -13,6 +13,7 @@ import styles from "../_components/gather.module.css";
 
 const TABS = [
   { path: "", label: "Board", icon: icons.columns },
+  { path: "/graph", label: "Graph", icon: icons.workflow },
   { path: "/students", label: "Students", icon: icons.table },
   { path: "/rules", label: "Rules & notes", icon: icons.note },
   { path: "/settings", label: "Settings", icon: icons.gear },
