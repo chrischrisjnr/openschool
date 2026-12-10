@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Open Schools", template: "%s · Open Schools" },
   description:
-    "Free, open-source platforms for Australian schools: Assemble for school–family communication, Quad for community chat, Fete for fundraising, Lineup for class placement and Progress for learning and wellbeing.",
+    "An open-source school software suite to make your school shine: Assemble for school–family communication, Quad for community chat, Fete for fundraising, Gather for class placement and Progress for learning and wellbeing.",
   applicationName: "Open Schools",
 };
 

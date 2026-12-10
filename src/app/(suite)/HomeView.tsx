@@ -83,7 +83,7 @@ export function HomeView({
       </section>
 
       <footer className={styles.footer}>
-        Open Schools is free, open-source software made for Australian school communities.
+        Open Schools is an open-source school software suite to make your school shine.
       </footer>
     </main>
   );

@@ -20,7 +20,7 @@ export function LoginView({ next, demoAccounts }: { next?: string; demoAccounts:
           <SuiteMark size={40} />
           <div>
             <h1 className={styles.title}>Open Schools</h1>
-            <p className={styles.tagline}>Free, open-source software for school communities.</p>
+            <p className={styles.tagline}>Open-source school software to make your school shine.</p>
           </div>
         </div>
 

@@ -46,7 +46,7 @@ export function PublicFooter({ schoolName, abn }: { schoolName: string; abn: str
         {abn ? ` (ABN ${abn})` : ""}. Thank you for supporting our school community! 💛
       </span>
       <span>
-        Powered by Fete, part of <strong>Open Schools</strong> — free, open-source software for Australian schools.
+        Powered by Fete, part of <strong>Open Schools</strong> — open-source school software to make your school shine.
       </span>
     </footer>
   );

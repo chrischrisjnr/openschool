@@ -9,7 +9,7 @@
 .mark[data-product="assemble"] { background: var(--bgColor-accent-emphasis); }
 .mark[data-product="quad"] { background: var(--bgColor-done-emphasis); }
 .mark[data-product="fete"] { background: var(--bgColor-severe-emphasis); }
-.mark[data-product="lineup"] { background: var(--bgColor-success-emphasis); }
+.mark[data-product="gather"] { background: var(--bgColor-success-emphasis); }
 .mark[data-product="progress"] { background: var(--bgColor-sponsors-emphasis); }
 
 .suiteMark {
@@ -99,7 +99,7 @@
 .switcherLink[aria-current="page"][data-product="assemble"] { background: var(--bgColor-accent-muted); }
 .switcherLink[aria-current="page"][data-product="quad"] { background: var(--bgColor-done-muted); }
 .switcherLink[aria-current="page"][data-product="fete"] { background: var(--bgColor-severe-muted); }
-.switcherLink[aria-current="page"][data-product="lineup"] { background: var(--bgColor-success-muted); }
+.switcherLink[aria-current="page"][data-product="gather"] { background: var(--bgColor-success-muted); }
 .switcherLink[aria-current="page"][data-product="progress"] { background: var(--bgColor-sponsors-muted); }
 
 .avatarButton {
@@ -232,7 +232,7 @@
   .product[data-product="assemble"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-assemble); }
   .product[data-product="quad"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-quad); }
   .product[data-product="fete"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-fete); }
-  .product[data-product="lineup"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-lineup); }
+  .product[data-product="gather"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-gather); }
   .product[data-product="progress"] .mobileTab[aria-current="page"] { border-bottom-color: var(--os-progress); }
   .main, .mainWide { padding: var(--base-size-16) var(--base-size-16) var(--base-size-40); }
 }

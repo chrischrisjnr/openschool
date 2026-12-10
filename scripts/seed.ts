@@ -9,7 +9,7 @@ import { installDemoClock } from "../src/lib/demo-clock";
 import { seedAssemble } from "./seed/assemble";
 import { seedCore } from "./seed/core";
 import { seedFete } from "./seed/fete";
-import { seedLineup } from "./seed/lineup";
+import { seedGather } from "./seed/gather";
 import { seedProgress } from "./seed/progress";
 import { seedQuad } from "./seed/quad";
 
@@ -29,7 +29,7 @@ async function main() {
   await seedAssemble(db, ctx);
   await seedQuad(db, ctx);
   await seedFete(db, ctx);
-  await seedLineup(db, ctx);
+  await seedGather(db, ctx);
   await seedProgress(db, ctx);
   console.log(`✔ Seeded ${ctx.school.name}: ${ctx.students.length} students, ${ctx.parents.length} parents, ${ctx.staff.length} staff.`);
   console.log(`  Sign in at http://localhost:3000 — try parent@demo.openschools.au / openschools`);

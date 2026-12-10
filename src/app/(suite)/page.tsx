@@ -1,7 +1,7 @@
 import { HomeView } from "./HomeView";
 import { assembleSummary } from "@/lib/assemble/summary";
 import { feteSummary } from "@/lib/fete/summary";
-import { lineupSummary } from "@/lib/lineup/summary";
+import { gatherSummary } from "@/lib/gather/summary";
 import { progressSummary } from "@/lib/progress/summary";
 import { quadSummary } from "@/lib/quad/summary";
 import { firstName, yearLabel } from "@/lib/format";
@@ -19,11 +19,11 @@ function greeting(timeZone: string, now = new Date()) {
 
 export default async function HomePage() {
   const viewer = await getViewer();
-  const [assemble, quad, fete, lineup, progress] = await Promise.all([
+  const [assemble, quad, fete, gather, progress] = await Promise.all([
     assembleSummary(viewer),
     quadSummary(viewer),
     feteSummary(viewer),
-    lineupSummary(viewer),
+    gatherSummary(viewer),
     progressSummary(viewer),
   ]);
   return (
@@ -39,7 +39,7 @@ export default async function HomePage() {
           .filter(Boolean)
           .join(" · "),
       }))}
-      summaries={{ assemble, quad, fete, lineup, progress }}
+      summaries={{ assemble, quad, fete, gather, progress }}
     />
   );
 }

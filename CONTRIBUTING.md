@@ -70,6 +70,6 @@ are small and well explained.
   add tracking or advertising.
 - **Plain language.** Write for a busy parent on a phone, not for IT staff.
 - **Accessible by default.** Keyboard, screen reader and colour-contrast friendly.
-- **Free forever.** The code is licensed under [AGPL-3.0](./LICENSE): anyone
+- **Open source, always.** The code is licensed under [AGPL-3.0](./LICENSE): anyone
   running a modified version for others must share their changes.
 - Be kind. We're all here for the kids.

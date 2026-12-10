@@ -1,7 +1,7 @@
 /**
  * Open Schools database schema.
  *
- * One database serves the whole suite (Assemble, Quad, Fete, Lineup and
+ * One database serves the whole suite (Assemble, Quad, Fete, Gather and
  * Progress) so that a family has a single login and the same students,
  * classes and houses are shared by every app.
  *
@@ -657,7 +657,7 @@ export const fetePointAwards = sqliteTable("fete_point_awards", {
 });
 
 /* ------------------------------------------------------------------ */
-/* Lineup: class placement for next year                               */
+/* Gather: class placement for next year                               */
 /* ------------------------------------------------------------------ */
 
 export type PlacementStatus = "collecting" | "arranging" | "final";

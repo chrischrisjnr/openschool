@@ -12,7 +12,7 @@ const SEGMENTS = [
   ["assemble-family", 13], // paying in one checkout
   ["quad-live", 9], // live message arrives
   ["fete-donate", 12, "phone"], // Grandma donates on her phone
-  ["lineup-board", 20], // auto-arranging next year's classes
+  ["gather-board", 20], // auto-arranging next year's classes
   ["progress-staff", 3], // who needs a check-in
 ];
 const LEN = 5;

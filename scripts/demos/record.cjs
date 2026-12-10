@@ -264,14 +264,14 @@ const scenes = {
     return [path.join(OUT, "fete-school-a.webm"), v2];
   },
 
-  /** Lineup: the principal arranges next year's Year 4 classes. */
-  async "lineup-board"(b) {
+  /** Gather: the principal arranges next year's Year 4 classes. */
+  async "gather-board"(b) {
     const r = await record(b, { outDir: OUT, device: DESKTOP, state: await signIn(b, PEOPLE.principal) });
     const s = r.scene;
-    await s.goto("/lineup");
-    await s.caption("Lineup: planning next year's classes, without the spreadsheets.", "Lineup · class placement");
+    await s.goto("/gather");
+    await s.caption("Gather: planning next year's classes, without the spreadsheets.", "Gather · class placement");
     await s.wait(2600);
-    await s.click(s.page.locator('main a[href^="/lineup/"]', { hasText: "Year 4" }).first(), { after: 1200 });
+    await s.click(s.page.locator('main a[href^="/gather/"]', { hasText: "Year 4" }).first(), { after: 1200 });
     await s.click(s.page.getByRole("link", { name: "Students" }).first(), { after: 1200 });
     await s.caption("Teachers add what they know: learning level, support needs, private notes.");
     await s.wait(2800);
@@ -297,7 +297,7 @@ const scenes = {
       s.page.locator('main section[aria-label="4B"]'),
     );
     await s.wait(3200);
-    return r.finish("lineup-board");
+    return r.finish("gather-board");
   },
 
   /** Progress: the principal looks for students who need support, then opens one profile. */
@@ -354,8 +354,8 @@ const scenes = {
       ["parent", DESKTOP, "/fete", "fete-family"],
       ["student", DESKTOP, "/fete", "fete-student"],
       ["principal", DESKTOP, "/fete", "fete-staff"],
-      ["principal", DESKTOP, "/lineup", "lineup-rounds"],
-      ["parent", DESKTOP, "/lineup", "lineup-family"],
+      ["principal", DESKTOP, "/gather", "gather-rounds"],
+      ["parent", DESKTOP, "/gather", "gather-family"],
       ["principal", DESKTOP, "/progress", "progress-dashboard"],
       ["principal", DESKTOP, "/progress/students", "progress-students"],
       ["parent", DESKTOP, "/progress", "progress-family"],
@@ -391,16 +391,16 @@ const scenes = {
     await page.screenshot({ path: path.join(OUT, "stills", "fete-give-phone.jpg"), type: "jpeg", quality: 85 });
     await ctx.close();
 
-    // Lineup: the teacher-input table and an arranged board (arranges if needed).
+    // Gather: the teacher-input table and an arranged board (arranges if needed).
     const lctx = await b.newContext({ viewport: DESKTOP, deviceScaleFactor: 2, storageState: states.principal, locale: "en-AU", timezoneId: "Australia/Melbourne" });
     const lp = await lctx.newPage();
-    await lp.goto(BASE + "/lineup");
-    await lp.locator('main a[href^="/lineup/"]', { hasText: "Year 4" }).first().click();
+    await lp.goto(BASE + "/gather");
+    await lp.locator('main a[href^="/gather/"]', { hasText: "Year 4" }).first().click();
     await lp.waitForLoadState("networkidle");
     const board = lp.url();
     await lp.goto(board + "/students");
     await lp.waitForLoadState("networkidle");
-    await lp.screenshot({ path: path.join(OUT, "stills", "lineup-students.jpg"), type: "jpeg", quality: 85 });
+    await lp.screenshot({ path: path.join(OUT, "stills", "gather-students.jpg"), type: "jpeg", quality: 85 });
     await lp.goto(board);
     await lp.waitForLoadState("networkidle");
     if (await lp.locator('main section[aria-label="Not placed"]').count()) {
@@ -408,7 +408,7 @@ const scenes = {
       await lp.locator('main section[aria-label="Not placed"]').waitFor({ state: "detached" });
     }
     await sleep(600);
-    await lp.screenshot({ path: path.join(OUT, "stills", "lineup-board.jpg"), type: "jpeg", quality: 85 });
+    await lp.screenshot({ path: path.join(OUT, "stills", "gather-board.jpg"), type: "jpeg", quality: 85 });
     // Progress: one student's profile.
     await lp.goto(BASE + "/progress/students?flagged=1");
     await lp.waitForLoadState("networkidle");

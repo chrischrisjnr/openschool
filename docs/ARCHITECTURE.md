@@ -8,7 +8,7 @@ database and one login:
 | **Assemble** | `/assemble` | Compass, Xuno, Sentral parent portals — notices, calendar, permission & payments, attendance |
 | **Quad** | `/quad` | Facebook groups / WhatsApp chats / Slack — community spaces & direct messages |
 | **Fete** | `/fete`, public `/give/...` | School Colour Run / fun-run fundraising platforms |
-| **Lineup** | `/lineup` | Class Solver / placement spreadsheets — next year's class placement |
+| **Gather** | `/gather` | Class Solver / placement spreadsheets — next year's class placement |
 | **Progress** | `/progress` | SPA, TrackOne Studio — NAPLAN/PAT growth, grades, attendance, wellbeing, mentoring |
 
 A family logs in once and moves between apps with the switcher in the header.
@@ -30,7 +30,7 @@ src/
   app/
     (suite)/              signed-in area (header + app switcher)
       page.tsx            Open Schools home / launcher
-      assemble/ quad/ fete/ lineup/ progress/   one folder per product (layout.tsx sets the product nav)
+      assemble/ quad/ fete/ gather/ progress/   one folder per product (layout.tsx sets the product nav)
       account/
     login/                sign in (+ one-click demo accounts)
     pay/[id]/             demo checkout page (no real money)
@@ -43,7 +43,7 @@ src/
                           Card, Stat, Grid, VStack, InitialsAvatar, RichText (server-safe)
     icons.tsx             icon registry — refer to icons by name across the server/client boundary
   db/
-    schema.ts             ALL tables (core, payments, assemble, quad, fete, lineup, progress)
+    schema.ts             ALL tables (core, payments, assemble, quad, fete, gather, progress)
     index.ts              `db` for app code (server-only)
     connection.ts         openDatabase() — used by scripts/tests
     ids.ts                newId(), shortCode()
@@ -57,8 +57,8 @@ src/
     format.ts             formatMoney(), formatDate…(), dayKey(), yearLabel()…
     form.ts               FormState type for useActionState + zodToFormState()
     summary.ts            HomeSummary type for the home-page cards
-    assemble/ quad/ fete/ lineup/ progress/   per-product server logic (queries, actions, summary.ts)
-    lineup/solver.ts      the class placement solver (pure; see the comment at the top)
+    assemble/ quad/ fete/ gather/ progress/   per-product server logic (queries, actions, summary.ts)
+    gather/solver.ts      the class placement solver (pure; see the comment at the top)
 scripts/
   seed.ts, seed/*.ts      demo school (npm run db:seed / db:reset)
 drizzle/                  SQL migrations (generated: npx drizzle-kit generate)
@@ -99,7 +99,7 @@ helpers in `format.ts` (Australian English).
 the component and *only* Primer CSS variables (`var(--fgColor-muted)`,
 `var(--base-size-16)`, `var(--borderRadius-large)` …) so light and dark mode
 just work. No Tailwind, no hard-coded colours. Product accents:
-`--os-assemble`, `--os-quad`, `--os-fete`, `--os-lineup`, `--os-progress`.
+`--os-assemble`, `--os-quad`, `--os-fete`, `--os-gather`, `--os-progress`.
 
 **Accessibility.** Every form control has a label (`FormControl.Label`),
 interactive things are buttons or links, colour is never the only signal, and

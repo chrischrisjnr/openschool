@@ -1,4 +1,4 @@
-export type ProductKey = "assemble" | "quad" | "fete" | "lineup" | "progress";
+export type ProductKey = "assemble" | "quad" | "fete" | "gather" | "progress";
 
 export const PRODUCTS: Record<
   ProductKey,
@@ -25,9 +25,9 @@ export const PRODUCTS: Record<
     description:
       "Run a fun run, colour run or readathon. Every student gets a page and QR code, with live class and house leaderboards.",
   },
-  lineup: {
-    name: "Lineup",
-    href: "/lineup",
+  gather: {
+    name: "Gather",
+    href: "/gather",
     tagline: "Class placement",
     description:
       "Build next year's classes in an afternoon: balanced, fair, and every child with a friend — no more spreadsheets and sticky notes.",

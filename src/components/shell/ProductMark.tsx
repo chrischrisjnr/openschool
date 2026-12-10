@@ -8,7 +8,7 @@ const ICONS = {
   assemble: MegaphoneIcon,
   quad: CommentDiscussionIcon,
   fete: HeartIcon,
-  lineup: ColumnsIcon,
+  gather: ColumnsIcon,
   progress: GraphIcon,
 };
 
